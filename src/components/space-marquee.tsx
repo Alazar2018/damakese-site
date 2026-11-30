@@ -37,12 +37,10 @@ export function SpaceMarquee({
   bottomClass?: string;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const captionRef = useRef<HTMLParagraphElement>(null);
   const offsetRef = useRef(0);
   const velocityRef = useRef(0);
   const draggingRef = useRef(false);
   const reducedRef = useRef(false);
-  const activeRef = useRef(0);
   const startX = useRef(0);
   const startOffset = useRef(0);
   const lastX = useRef(0);
@@ -76,22 +74,6 @@ export function SpaceMarquee({
           if (offsetRef.current > 0) offsetRef.current -= half;
         }
         track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
-
-        const mid = window.innerWidth / 2;
-        let best = 0;
-        let bestDist = Number.POSITIVE_INFINITY;
-        track.querySelectorAll<HTMLElement>("[data-index]").forEach((slide) => {
-          const rect = slide.getBoundingClientRect();
-          const distance = Math.abs(rect.left + rect.width / 2 - mid);
-          if (distance < bestDist) {
-            bestDist = distance;
-            best = Number(slide.dataset.index);
-          }
-        });
-        if (best !== activeRef.current && captionRef.current) {
-          activeRef.current = best;
-          captionRef.current.textContent = slides[best]?.label ?? "";
-        }
       }
       frame = window.requestAnimationFrame(tick);
     };
@@ -157,9 +139,19 @@ export function SpaceMarquee({
         A moving row of rooms. Drag horizontally, or open every room at once.
       </p>
       <div className="relative overflow-hidden">
+        <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-16 sm:h-24 ${topClass}`}>
+          <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="h-full w-full">
+            <path fill="currentColor" d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z" />
+          </svg>
+        </div>
+        <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 sm:h-24 ${bottomClass}`}>
+          <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="h-full w-full">
+            <path fill="currentColor" d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z" />
+          </svg>
+        </div>
         <div
           ref={trackRef}
-          className={`flex w-max touch-none gap-3 py-3 select-none sm:gap-4 ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
+          className={`flex w-max touch-none gap-3 py-4 select-none sm:gap-4 ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
           style={{ willChange: "transform" }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -174,7 +166,7 @@ export function SpaceMarquee({
                 type="button"
                 data-index={real}
                 onClick={() => show(real)}
-                className="group h-24 w-24 shrink-0 cursor-pointer overflow-hidden rounded-full ring-2 ring-white sm:h-32 sm:w-32"
+                className="group h-64 w-44 shrink-0 cursor-pointer overflow-hidden rounded-2xl sm:h-80 sm:w-60"
               >
                 <img src={slide.src} alt={index < slides.length ? slide.alt : ""} className="pointer-events-none h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" draggable={false} />
                 <span className="sr-only">Open {slide.label}</span>
@@ -184,9 +176,20 @@ export function SpaceMarquee({
         </div>
       </div>
       <div className={`mx-auto flex max-w-xl items-center justify-center gap-6 px-5 pt-3 pb-4 ${bottomClass}`}>
-        <p ref={captionRef} className="eyebrow min-w-36 text-center">
-          {slides[0]?.label}
-        </p>
+        <ul className="flex items-center gap-3" aria-hidden>
+          {[
+            "M8 11a4 4 0 1 1 8 0v3a4 4 0 1 1-8 0zm4 7v3M8 21h8",
+            "M5 19h14M8 19V9l4-4 4 4v10",
+            "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 20c.6-2.4 2.4-4 5-4s4.4 1.6 5 4m2-4c2.2.3 3.8 1.6 4 4",
+            "M6 7h12v12H6zM6 11h12M10 7V5M14 7V5",
+          ].map((d, index) => (
+            <li key={d} className="icon-avatar" style={{ animationDelay: `${index * 180}ms` }}>
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path className="icon-draw" style={{ animationDelay: `${index * 180}ms` }} d={d} />
+              </svg>
+            </li>
+          ))}
+        </ul>
         <button type="button" className="btn btn-solid" onClick={() => setGallery(true)}>
           <SquaresFour size={16} />
           See all
@@ -214,7 +217,7 @@ export function SpaceMarquee({
               {slides.map((slide, index) => (
                 <li key={slide.label}>
                   <button type="button" onClick={() => setOpen(index)} className="group block w-full cursor-pointer overflow-hidden text-left">
-                    <img src={slide.src} alt={slide.alt} className="aspect-square w-full rounded-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                    <img src={slide.src} alt={slide.alt} className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                     <span className="ui mt-2 block text-xs tracking-[0.14em] uppercase">{slide.label}</span>
                   </button>
                 </li>

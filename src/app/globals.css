@@ -568,6 +568,39 @@ body {
   animation: mark-spin 3.2s linear infinite;
 }
 
+@keyframes icon-draw {
+  from {
+    stroke-dashoffset: 46;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes icon-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.icon-avatar {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  box-shadow: 0 8px 20px rgba(18, 52, 29, 0.08);
+  animation: icon-float 2.8s ease-in-out infinite;
+}
+
+.icon-draw {
+  stroke-dasharray: 46;
+  animation: icon-draw 1.6s ease-in-out infinite alternate;
+}
+
 .mark-ring-slow {
   animation-duration: 26s;
   animation-direction: reverse;
@@ -864,6 +897,8 @@ body {
   .mark-ring,
   .mark-orbit,
   .mark-breathe,
+  .icon-avatar,
+  .icon-draw,
   .practice-step::after,
   .bento-tile,
   .bento-tile:hover,
