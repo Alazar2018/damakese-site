@@ -159,7 +159,7 @@ export function SpaceMarquee({
       <div className="relative overflow-hidden">
         <div
           ref={trackRef}
-          className={`flex w-max touch-none gap-0 py-2 select-none ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
+          className={`flex w-max touch-none gap-3 py-3 select-none sm:gap-4 ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
           style={{ willChange: "transform" }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -174,7 +174,7 @@ export function SpaceMarquee({
                 type="button"
                 data-index={real}
                 onClick={() => show(real)}
-                className="group h-36 w-28 shrink-0 cursor-pointer overflow-hidden sm:h-48 sm:w-36"
+                className="group h-24 w-24 shrink-0 cursor-pointer overflow-hidden rounded-full ring-2 ring-white sm:h-32 sm:w-32"
               >
                 <img src={slide.src} alt={index < slides.length ? slide.alt : ""} className="pointer-events-none h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" draggable={false} />
                 <span className="sr-only">Open {slide.label}</span>
@@ -214,7 +214,7 @@ export function SpaceMarquee({
               {slides.map((slide, index) => (
                 <li key={slide.label}>
                   <button type="button" onClick={() => setOpen(index)} className="group block w-full cursor-pointer overflow-hidden text-left">
-                    <img src={slide.src} alt={slide.alt} className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                    <img src={slide.src} alt={slide.alt} className="aspect-square w-full rounded-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                     <span className="ui mt-2 block text-xs tracking-[0.14em] uppercase">{slide.label}</span>
                   </button>
                 </li>

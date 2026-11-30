@@ -55,15 +55,20 @@ export function HomeView() {
 
         <section className="on-green relative overflow-hidden bg-green text-ivory">
           <div className="weave pointer-events-none absolute inset-0" aria-hidden />
-          <div className="pointer-events-none absolute top-10 right-6 hidden h-40 w-40 md:block lg:right-16" aria-hidden>
-            <span className="mark-ring absolute inset-0 rounded-full" />
-            <span className="mark-ring mark-ring-slow absolute inset-5 rounded-full" />
-            <LogoMark className="mark-breathe absolute inset-8 text-lime" />
-          </div>
-          <div className="relative mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
-            <p className="eyebrow">We are</p>
-            <div className="mt-6 max-w-5xl">
-              <LineCycle lines={manifesto} />
+          <div className="relative mx-auto flex max-w-[90rem] items-center gap-6 px-5 py-16 md:gap-12 md:px-12 md:py-24">
+            <div className="min-w-0 flex-1">
+              <p className="eyebrow">We are</p>
+              <div className="mt-6 max-w-4xl">
+                <LineCycle lines={manifesto} />
+              </div>
+            </div>
+            <div className="relative h-28 w-28 shrink-0 sm:h-40 sm:w-40" aria-hidden>
+              <span className="mark-ring absolute inset-0 rounded-full" />
+              <span className="mark-ring mark-ring-slow absolute inset-3 rounded-full" />
+              <span className="mark-orbit absolute inset-0">
+                <span className="absolute top-0 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-lime shadow-[0_0_18px_#9cca3b]" />
+              </span>
+              <LogoMark className="mark-breathe absolute inset-6 text-lime" />
             </div>
           </div>
         </section>

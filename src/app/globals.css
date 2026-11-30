@@ -560,8 +560,12 @@ body {
 }
 
 .mark-ring {
-  border: 1px dashed rgba(156, 202, 59, 0.7);
-  animation: mark-spin 16s linear infinite;
+  border: 1px dashed rgba(156, 202, 59, 0.85);
+  animation: mark-spin 7s linear infinite;
+}
+
+.mark-orbit {
+  animation: mark-spin 3.2s linear infinite;
 }
 
 .mark-ring-slow {
@@ -858,6 +862,7 @@ body {
   }
 
   .mark-ring,
+  .mark-orbit,
   .mark-breathe,
   .practice-step::after,
   .bento-tile,
