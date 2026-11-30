@@ -1,9 +1,16 @@
 "use client";
 
-import { ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowUpRight, FacebookLogo, InstagramLogo, LinkedinLogo, YoutubeLogo } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
+
+const social = [
+  { label: "Instagram", href: "/inquire", Icon: InstagramLogo },
+  { label: "LinkedIn", href: "/inquire", Icon: LinkedinLogo },
+  { label: "Facebook", href: "/inquire", Icon: FacebookLogo },
+  { label: "YouTube", href: "/inquire", Icon: YoutubeLogo },
+];
 
 const book = [
   { href: "/about", label: "About" },
@@ -72,6 +79,19 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
               <p className="eyebrow">Where</p>
               <p className="mt-4 text-[1.05rem]">Addis Ababa, Ethiopia</p>
               <p className="mt-2 text-[1.05rem] text-ivory/80">Nine years of industry experience across the team.</p>
+              <ul className="mt-6 flex gap-3">
+                {social.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      aria-label={item.label}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-lime/50 text-lime transition-colors duration-200 hover:bg-lime hover:text-green"
+                    >
+                      <item.Icon size={18} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
               <Link className="btn btn-inverse mt-6" href="/inquire">
                 Let&apos;s talk
                 <ArrowUpRight size={16} />

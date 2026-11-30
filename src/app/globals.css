@@ -4,7 +4,7 @@
   --green: #12341d;
   --lime: #9cca3b;
   --ivory: #f6f7f3;
-  --sand: #e4eed0;
+  --sand: #ffffff;
   --stone: #d6d3c6;
   --ink: #171a18;
   --forest: #1d5a33;
@@ -40,6 +40,13 @@
 html {
   background: var(--ivory);
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+main > section,
+main > header {
+  scroll-snap-align: start;
+  scroll-margin-top: 6rem;
 }
 
 html,
@@ -534,6 +541,66 @@ body {
   box-shadow: 0 18px 40px rgba(18, 52, 29, 0.12);
 }
 
+@keyframes mark-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mark-breathe {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes lime-sheen {
+  to {
+    background-position: 220% 0;
+  }
+}
+
+.mark-ring {
+  border: 1px dashed rgba(156, 202, 59, 0.7);
+  animation: mark-spin 16s linear infinite;
+}
+
+.mark-ring-slow {
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+
+.mark-breathe {
+  animation: mark-breathe 3.4s ease-in-out infinite;
+}
+
+.practice-step {
+  position: relative;
+}
+
+.practice-step::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(110deg, transparent 35%, #9cca3b 50%, transparent 65%);
+  background-size: 220% 100%;
+  animation: lime-sheen 2.8s linear infinite;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.practice-step:hover::after,
+.practice-step[aria-pressed="true"]::after {
+  opacity: 1;
+}
+
 .hero-meter {
   transform: scaleY(0);
   transform-origin: top center;
@@ -790,6 +857,9 @@ body {
     transition: none;
   }
 
+  .mark-ring,
+  .mark-breathe,
+  .practice-step::after,
   .bento-tile,
   .bento-tile:hover,
   .invite,

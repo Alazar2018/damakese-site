@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, X } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, SquaresFour, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { frames } from "@/lib/photos";
 
@@ -49,6 +49,7 @@ export function SpaceMarquee({
   const lastT = useRef(0);
   const draggedRef = useRef(false);
   const [grabbing, setGrabbing] = useState(false);
+  const [gallery, setGallery] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -60,7 +61,7 @@ export function SpaceMarquee({
       const track = trackRef.current;
       if (track) {
         const half = track.scrollWidth / 2;
-        if (!draggingRef.current && open === null && !reducedRef.current) {
+        if (!draggingRef.current && open === null && !gallery && !reducedRef.current) {
           const velocity = velocityRef.current;
           if (Math.abs(velocity) > 0.1) {
             offsetRef.current += velocity;
@@ -97,26 +98,17 @@ export function SpaceMarquee({
 
     frame = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frame);
-  }, [open, slides]);
+  }, [open, gallery, slides]);
 
   useEffect(() => {
     const node = dialog.current;
     if (!node) return;
-    if (open === null) {
+    if (!gallery && open === null) {
       if (node.open) node.close();
       return;
     }
     if (!node.open) node.showModal();
-  }, [open]);
-
-  function step(direction: 1 | -1) {
-    const track = trackRef.current;
-    const card = track?.querySelector<HTMLElement>("[data-index]");
-    if (!track || !card) return;
-    const gap = Number.parseFloat(getComputedStyle(track).columnGap || "0") || 0;
-    velocityRef.current = 0;
-    offsetRef.current += direction * (card.offsetWidth + gap);
-  }
+  }, [open, gallery]);
 
   function show(index: number) {
     if (draggedRef.current) return;
@@ -162,22 +154,12 @@ export function SpaceMarquee({
   return (
     <section className={`${groundClass} ${topClass === "text-green" ? "pt-0 pb-4" : "py-4"}`} aria-label="Rooms">
       <p className="sr-only">
-        A moving row of rooms. Drag horizontally, or use the previous and next buttons.
+        A moving row of rooms. Drag horizontally, or open every room at once.
       </p>
       <div className="relative overflow-hidden">
-        <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-20 sm:h-[100px] ${topClass}`}>
-          <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="h-full w-full">
-            <path fill="currentColor" d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z" />
-          </svg>
-        </div>
-        <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 sm:h-[100px] ${bottomClass}`}>
-          <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="h-full w-full">
-            <path fill="currentColor" d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z" />
-          </svg>
-        </div>
         <div
           ref={trackRef}
-          className={`flex w-max touch-none gap-3 py-4 select-none sm:gap-4 ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
+          className={`flex w-max touch-none gap-0 py-2 select-none ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
           style={{ willChange: "transform" }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -192,7 +174,7 @@ export function SpaceMarquee({
                 type="button"
                 data-index={real}
                 onClick={() => show(real)}
-                className="group h-80 w-60 shrink-0 cursor-pointer overflow-hidden rounded-2xl sm:h-[32rem] sm:w-80"
+                className="group h-36 w-28 shrink-0 cursor-pointer overflow-hidden sm:h-48 sm:w-36"
               >
                 <img src={slide.src} alt={index < slides.length ? slide.alt : ""} className="pointer-events-none h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" draggable={false} />
                 <span className="sr-only">Open {slide.label}</span>
@@ -201,24 +183,45 @@ export function SpaceMarquee({
           })}
         </div>
       </div>
-      <div className="mx-auto flex max-w-xl items-center justify-center gap-6 px-5 pt-2">
-        <button type="button" aria-label="Previous room" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-green text-green hover:bg-green hover:text-lime" onClick={() => step(1)}>
-          <ArrowLeft size={18} />
-        </button>
+      <div className={`mx-auto flex max-w-xl items-center justify-center gap-6 px-5 pt-3 pb-4 ${bottomClass}`}>
         <p ref={captionRef} className="eyebrow min-w-36 text-center">
           {slides[0]?.label}
         </p>
-        <button type="button" aria-label="Next room" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-green text-green hover:bg-green hover:text-lime" onClick={() => step(-1)}>
-          <ArrowRight size={18} />
+        <button type="button" className="btn btn-solid" onClick={() => setGallery(true)}>
+          <SquaresFour size={16} />
+          See all
         </button>
       </div>
       <dialog
         ref={dialog}
-        aria-label={open === null ? "Room" : slides[open]?.label}
-        className="m-auto w-[min(72rem,calc(100%-2rem))] bg-ivory p-0 text-green backdrop:bg-green/70"
-        onClose={() => setOpen(null)}
+        aria-label={open === null ? "All the rooms" : slides[open]?.label}
+        className="m-auto w-[min(72rem,calc(100%-2rem))] bg-white p-0 text-green backdrop:bg-green/70"
+        onClose={() => {
+          setOpen(null);
+          setGallery(false);
+        }}
       >
-        {open === null ? null : (
+        {open === null ? (
+          <div className="p-4 md:p-6">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <p className="display text-3xl">All the rooms</p>
+              <button type="button" onClick={() => setGallery(false)} className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-green text-lime">
+                <X size={18} />
+                <span className="sr-only">Close</span>
+              </button>
+            </div>
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
+              {slides.map((slide, index) => (
+                <li key={slide.label}>
+                  <button type="button" onClick={() => setOpen(index)} className="group block w-full cursor-pointer overflow-hidden text-left">
+                    <img src={slide.src} alt={slide.alt} className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                    <span className="ui mt-2 block text-xs tracking-[0.14em] uppercase">{slide.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
           <div>
             <div className="relative bg-green">
               <img src={slides[open].src} alt={slides[open].alt} className="max-h-[78vh] w-full object-cover" />
@@ -230,7 +233,7 @@ export function SpaceMarquee({
                 <ArrowRight size={18} />
                 <span className="sr-only">Next room</span>
               </button>
-              <button type="button" onClick={() => setOpen(null)} className="absolute top-3 right-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-ivory text-green">
+              <button type="button" onClick={() => setOpen(null)} className="absolute top-3 right-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-green">
                 <X size={18} />
                 <span className="sr-only">Close</span>
               </button>

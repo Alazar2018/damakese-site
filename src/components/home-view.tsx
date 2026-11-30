@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CountUp } from "@/components/count-up";
 import { HomeHero } from "@/components/home-hero";
+import { LogoMark } from "@/components/logo";
 import { LineCycle } from "@/components/line-cycle";
 import { Reveal } from "@/components/marks";
 import { SiteFooter } from "@/components/site-footer";
@@ -52,8 +53,13 @@ export function HomeView() {
 
         <SpaceMarquee slides={rooms} topClass="text-sand" groundClass="bg-sand" bottomClass="text-green" />
 
-        <section className="on-green relative bg-green text-ivory">
+        <section className="on-green relative overflow-hidden bg-green text-ivory">
           <div className="weave pointer-events-none absolute inset-0" aria-hidden />
+          <div className="pointer-events-none absolute top-10 right-6 hidden h-40 w-40 md:block lg:right-16" aria-hidden>
+            <span className="mark-ring absolute inset-0 rounded-full" />
+            <span className="mark-ring mark-ring-slow absolute inset-5 rounded-full" />
+            <LogoMark className="mark-breathe absolute inset-8 text-lime" />
+          </div>
           <div className="relative mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
             <p className="eyebrow">We are</p>
             <div className="mt-6 max-w-5xl">
@@ -104,6 +110,8 @@ export function HomeView() {
                       aria-selected={selected}
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setService(index)}
+                      onMouseEnter={() => setService(index)}
+                      onFocus={() => setService(index)}
                       onKeyDown={(event) => {
                         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                         event.preventDefault();
@@ -113,7 +121,7 @@ export function HomeView() {
                         const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
                         tabs?.[next]?.focus();
                       }}
-                      className={`group flex w-full cursor-pointer items-baseline gap-4 border-t border-ivory/25 py-5 text-left ${selected ? "text-ivory" : "text-ivory/65"}`}
+                      className={`group flex w-full cursor-pointer items-baseline gap-4 border-t py-5 text-left transition-colors duration-200 ${selected ? "border-lime bg-lime/10 text-ivory" : "border-ivory/25 text-ivory/65 hover:bg-white/5"}`}
                     >
                       <span className="ui w-8 shrink-0 text-xs tracking-[0.16em] text-lime">{item.index}</span>
                       <span className={`display text-2xl transition-transform duration-200 md:text-3xl ${selected ? "translate-x-2 text-lime" : "group-hover:translate-x-2"}`}>
@@ -145,24 +153,19 @@ export function HomeView() {
               <p className="eyebrow">Our values</p>
               <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-5xl">How the work is kept.</h2>
             </Reveal>
-            <ul className="mt-12 grid auto-rows-fr gap-4 md:grid-cols-6">
-              {values.map((value, index) => {
-                const face = [
-                  "md:col-span-3 md:row-span-2 min-h-80 bg-green text-ivory weave",
-                  "md:col-span-3 bg-[#f3f8e6] text-green weave-sand",
-                  "md:col-span-3 bg-ivory text-green",
-                  "md:col-span-3 bg-lime text-green dot-field-ink",
-                  "md:col-span-3 bg-[#0c2416] text-ivory",
-                ][index];
-                return (
-                  <li key={value.index} className={`bento-tile relative overflow-hidden p-7 ${face}`}>
-                    <p className={`display text-5xl leading-none ${index === 3 ? "text-green" : "text-lime"}`}>{value.index}</p>
-                    <h3 className={`display mt-4 text-2xl ${index === 0 || index === 4 ? "text-ivory" : "text-green"}`}>{value.title}</h3>
-                    <p className={`mt-3 max-w-[36ch] leading-relaxed ${index === 0 || index === 4 ? "text-ivory/85" : ""}`}>{value.body}</p>
-                  </li>
-                );
-              })}
-            </ul>
+            <ol className="relative mt-14 grid gap-8 md:grid-cols-5">
+              <span className="pointer-events-none absolute top-5 right-8 left-8 hidden h-px bg-green/15 md:block" aria-hidden />
+              <span className="pointer-events-none absolute top-5 left-8 hidden h-px w-[78%] bg-lime md:block" aria-hidden />
+              {values.map((value) => (
+                <li key={value.index} className="relative">
+                  <p className="relative z-10 inline-flex h-10 min-w-10 items-center justify-center rounded-full bg-white px-2 text-sm font-semibold text-green ring-1 ring-lime">{value.index}</p>
+                  <article className="bento-tile mt-5 h-full bg-white p-5 text-green dot-field">
+                    <h3 className="display relative text-xl text-green">{value.title}</h3>
+                    <p className="relative mt-3 text-sm leading-relaxed">{value.body}</p>
+                  </article>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -198,7 +201,7 @@ export function HomeView() {
               {shown.map((piece) => (
                 <Link key={piece.id} href="/work" className="group block">
                   <div className="overflow-hidden rounded-[1.35rem] bg-green">
-                    <img src={piece.image} alt={piece.alt} className="photo-zoom aspect-[4/5] w-full object-cover" />
+                    <img src={piece.image} alt={piece.alt} className="photo-zoom aspect-[16/10] max-h-52 w-full object-cover" />
                   </div>
                   <p className="ui mt-4 text-xs font-medium tracking-[0.14em] text-forest uppercase">{piece.badge}</p>
                   <h3 className="mt-2 text-2xl text-green italic">{piece.title}</h3>
@@ -210,6 +213,15 @@ export function HomeView() {
               The full shelf
             </Link>
           </div>
+        </section>
+
+        <section className="on-green relative overflow-hidden bg-green text-ivory">
+          <div className="weave pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+          <Link href="/inquire" className="group relative mx-auto block max-w-[90rem] px-5 py-20 md:px-12 md:py-28">
+            <p className="eyebrow">The next brief</p>
+            <span className="display mt-4 block text-6xl leading-[0.95] transition-colors duration-300 group-hover:text-lime md:text-8xl">Contact us</span>
+            <span className="mt-6 block max-w-xl text-xl text-ivory/80">Tell us the date, and what that day has to achieve.</span>
+          </Link>
         </section>
 
         <section className="bg-sand">

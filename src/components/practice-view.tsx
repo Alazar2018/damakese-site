@@ -29,7 +29,7 @@ export function PracticeView() {
           <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-5xl">Four ways the work shows up.</h2>
           <div className="mt-12 grid gap-8">
             {disciplines.map((item, index) => (
-              <article id={item.id} key={item.id} className="group grid scroll-mt-24 overflow-hidden rounded-[1.35rem] bg-sand md:grid-cols-2">
+              <article id={item.id} key={item.id} className="practice-step group grid scroll-mt-24 overflow-hidden rounded-[1.35rem] bg-white shadow-[0_16px_40px_rgba(18,52,29,0.06)] transition-transform duration-300 hover:-translate-y-1 md:grid-cols-2">
                 <img
                   src={item.image}
                   alt={item.imageAlt}
@@ -79,7 +79,7 @@ export function PracticeView() {
                 aria-pressed={selected}
                 onClick={() => choose(index)}
                 style={{ ["--step" as string]: index }}
-                className={`bento-tile cursor-pointer px-5 py-6 text-left lg:mb-[calc(var(--step)*0.7rem)] ${
+                className={`practice-step bento-tile cursor-pointer px-5 py-6 text-left lg:mb-[calc(var(--step)*0.7rem)] ${
                   selected ? "bg-lime text-green" : "bg-[#0c2416] text-ivory weave hover:bg-[#163526]"
                 }`}
               >
