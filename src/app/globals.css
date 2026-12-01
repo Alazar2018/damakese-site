@@ -596,9 +596,20 @@ body {
   animation: icon-float 2.8s ease-in-out infinite;
 }
 
+.icon-avatar.icon-avatar-lime {
+  background: var(--lime);
+  box-shadow: none;
+}
+
+.icon-avatar-lg {
+  height: 5.5rem;
+  width: 5.5rem;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+}
+
 .icon-draw {
   stroke-dasharray: 46;
-  animation: icon-draw 1.6s ease-in-out infinite alternate;
+  animation: icon-draw 1.4s ease-out both;
 }
 
 .mark-ring-slow {

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
 import { CountUp } from "@/components/count-up";
@@ -23,6 +24,21 @@ import {
 } from "@/lib/content";
 import { frames } from "@/lib/photos";
 import { useDesk } from "@/lib/store";
+
+const valueMarks = [
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 12.2l2.2 2.3 4.8-5",
+  "M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c.6.7 1 1.5 1 2.2h4c0-.7.4-1.5 1-2.2A6 6 0 0 0 12 3z",
+  "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  "M4 12a8 8 0 0 1 13.4-5.9M20 4v5h-5M20 12a8 8 0 0 1-13.4 5.9M4 20v-5h5",
+  "M8 4h8a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2zM9 11l2 2 4-4",
+];
+
+const briefMarks = [
+  "M6 7h12v12H6zM6 11h12M10 7V5M14 7V5",
+  "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  "M8 11a4 4 0 1 1 8 0v3a4 4 0 1 1-8 0zm4 7v3M8 21h8",
+  "M5 19h14M8 19V9l4-4 4 4v10",
+];
 
 export function HomeView() {
   const { events } = useDesk();
@@ -161,11 +177,16 @@ export function HomeView() {
             <ol className="relative mt-14 grid gap-8 md:grid-cols-5">
               <span className="pointer-events-none absolute top-5 right-8 left-8 hidden h-px bg-green/15 md:block" aria-hidden />
               <span className="pointer-events-none absolute top-5 left-8 hidden h-px w-[78%] bg-lime md:block" aria-hidden />
-              {values.map((value) => (
+              {values.map((value, index) => (
                 <li key={value.index} className="relative">
                   <p className="relative z-10 inline-flex h-10 min-w-10 items-center justify-center rounded-full bg-white px-2 text-sm font-semibold text-green ring-1 ring-lime">{value.index}</p>
                   <article className="bento-tile mt-5 h-full bg-white p-5 text-green dot-field">
-                    <h3 className="display relative text-xl text-green">{value.title}</h3>
+                    <span className="icon-avatar icon-avatar-lime relative" style={{ animationDelay: `${index * 160}ms` }} aria-hidden>
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path className="icon-draw" style={{ animationDelay: `${index * 160}ms` }} d={valueMarks[index]} />
+                      </svg>
+                    </span>
+                    <h3 className="display relative mt-4 text-xl text-green">{value.title}</h3>
                     <p className="relative mt-3 text-sm leading-relaxed">{value.body}</p>
                   </article>
                 </li>
@@ -222,11 +243,25 @@ export function HomeView() {
 
         <section className="on-green relative overflow-hidden bg-green text-ivory">
           <div className="weave pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-          <Link href="/inquire" className="group relative mx-auto block max-w-[90rem] px-5 py-20 md:px-12 md:py-28">
-            <p className="eyebrow">The next brief</p>
-            <span className="display mt-4 block text-6xl leading-[0.95] transition-colors duration-300 group-hover:text-lime md:text-8xl">Contact us</span>
-            <span className="mt-6 block max-w-xl text-xl text-ivory/80">Tell us the date, and what that day has to achieve.</span>
-          </Link>
+          <div className="relative mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-16 md:grid-cols-12 md:px-12 md:py-24">
+            <div className="md:col-span-7">
+              <p className="eyebrow">The next brief</p>
+              <h2 className="display mt-4 max-w-xl text-4xl leading-[1.05] md:text-6xl">Tell us the date, and what that day has to achieve.</h2>
+              <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-ivory">
+                Contact us
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+            <ul className="grid w-fit grid-cols-2 gap-4 md:col-span-5 md:justify-self-end" aria-hidden>
+              {briefMarks.map((d, index) => (
+                <li key={d} className="icon-avatar icon-avatar-lg" style={{ animationDelay: `${index * 180}ms` }}>
+                  <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path className="icon-draw" style={{ animationDelay: `${index * 180}ms` }} d={d} />
+                  </svg>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="bg-sand">
