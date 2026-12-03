@@ -155,7 +155,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <AboutValues eyebrow="Our values" title="How the work is kept." />
+        <AboutValues eyebrow="Our values" title="How the work is kept." tone="green" />
 
         <section className="bg-white">
           <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
@@ -206,11 +206,11 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="bg-white text-green">
+        <section className="on-green bg-green text-ivory">
           <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 pt-14 md:px-12 md:pt-20">
             <div>
               <p className="eyebrow">Clients</p>
-              <h2 className="display mt-4 max-w-3xl text-3xl text-green md:text-6xl">The company we keep.</h2>
+              <h2 className="display mt-4 max-w-3xl text-3xl text-ivory md:text-6xl">The company we keep.</h2>
             </div>
             <Link href="/clients" className="btn bg-lime text-green hover:bg-green hover:text-ivory">
               All clients
@@ -219,22 +219,22 @@ export function HomeView() {
           <ClientMarks />
         </section>
 
-        <section className="on-green bg-green text-ivory">
+        <section className="bg-ivory text-green">
           <div className="mx-auto max-w-[90rem] px-5 py-12 md:px-12 md:py-28">
             <p className="eyebrow">The next brief</p>
-            <h2 className="display mt-4 max-w-3xl text-3xl leading-[1.05] md:text-6xl md:leading-[1.02]">Tell us the date, and what that day has to achieve.</h2>
-            <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-ivory">
+            <h2 className="display mt-4 max-w-3xl text-3xl leading-[1.05] text-green md:text-6xl md:leading-[1.02]">Tell us the date, and what that day has to achieve.</h2>
+            <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-green hover:text-ivory">
               Contact us
               <ArrowRight size={16} />
             </Link>
-            <StudioMail className="mt-6 block break-all text-lg text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" />
+            <StudioMail className="mt-6 block break-all text-lg text-green underline decoration-green/30 underline-offset-4 hover:decoration-green" />
             <div className="mt-5">
-              <SocialLinks />
+              <SocialLinks tone="green" />
             </div>
           </div>
         </section>
 
-        <section className="bg-ivory">
+        <section className="bg-white">
           <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-16 md:px-12 md:py-24 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
               <p className="eyebrow">Before you write</p>
