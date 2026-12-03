@@ -39,7 +39,7 @@ export function ClientsWall() {
               </span>
               <span className="relative mt-3 block">ways the work shows up.</span>
             </p>
-            <p className="bento-tile bg-stone px-8 py-10 text-green md:col-span-4">
+            <p className="bento-tile bg-white px-8 py-10 text-green md:col-span-4">
               <span className="display relative block text-5xl">Addis</span>
               <span className="relative mt-3 block">Ababa is home. The programme can travel when the brief does.</span>
             </p>

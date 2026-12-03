@@ -206,7 +206,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="bg-stone text-green">
+        <section className="bg-white text-green">
           <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 pt-14 md:px-12 md:pt-20">
             <div>
               <p className="eyebrow">Clients</p>
