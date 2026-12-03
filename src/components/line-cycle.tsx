@@ -27,17 +27,17 @@ export function LineCycle({ lines }: { lines: readonly string[] }) {
       <p className="sr-only" aria-live="polite">
         {lines[index]}
       </p>
-      <ul className="space-y-2">
+      <ul className="flex flex-col gap-[0.22em] leading-none">
         {lines.map((line, item) => {
           const active = reduce || item === index;
           return (
-            <li key={line}>
+            <li key={line} className="leading-none">
               <button
                 type="button"
                 aria-current={item === index ? "true" : undefined}
                 onClick={() => setIndex(item)}
-                className={`display cursor-pointer text-left text-2xl leading-[1.1] transition duration-300 sm:text-4xl md:text-6xl ${
-                  active ? "text-lime underline decoration-lime decoration-2 underline-offset-[0.18em]" : "text-ivory/75 hover:text-ivory"
+                className={`display block w-max cursor-pointer whitespace-nowrap px-0 text-left text-[1em] leading-none transition duration-300 ${
+                  active ? "text-lime underline decoration-lime decoration-2 underline-offset-[0.18em]" : "text-ivory/80 hover:text-ivory"
                 }`}
               >
                 {line}

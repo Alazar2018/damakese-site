@@ -57,11 +57,11 @@ export function HomeView() {
         <SpaceMarquee slides={rooms} topClass="text-green" groundClass="bg-white" bottomClass="text-green" />
 
         <section className="on-green bg-green text-ivory">
-          <div className="mx-auto grid max-w-[90rem] items-center gap-8 px-5 py-12 md:grid-cols-[auto_1fr] md:gap-16 md:px-12 md:py-28">
-            <LogoMark className="h-24 w-24 text-ivory md:h-52 md:w-52" />
-            <div>
-              <p className="eyebrow">We are</p>
-              <div className="mt-8 max-w-5xl">
+          <div className="flex justify-center px-4 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+            <div className="grid w-fit max-w-full grid-cols-[auto_max-content] items-center gap-x-[0.95em] gap-y-[0.38em] text-[clamp(1.05rem,0.18rem+3.9vw,5rem)]">
+              <p className="eyebrow col-start-2 row-start-1">We are</p>
+              <LogoMark className="col-start-1 row-start-2 h-[4.35em] w-auto self-center text-ivory" />
+              <div className="col-start-2 row-start-2">
                 <LineCycle lines={manifesto} />
               </div>
             </div>
