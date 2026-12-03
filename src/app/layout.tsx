@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Source_Serif_4 } from "next/font/google";
 import { DeskProvider } from "@/lib/store";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, socials, studioEmail } from "@/lib/site";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -65,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: "Damakese Marketing & Events",
               alternateName: ["Damakese Events", "Damakese"],
               url: siteUrl,
+              email: studioEmail,
+              sameAs: socials.map((item) => item.href),
               description,
               areaServed: [
                 { "@type": "Country", name: "Ethiopia" },

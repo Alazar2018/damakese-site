@@ -1,9 +1,7 @@
 "use client";
 
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
-import Link from "next/link";
+import { CaretLeft, CaretRight, Pause, Play } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LogoMark } from "@/components/logo";
 
 export type ReelSlide = {
   image: string;
@@ -24,25 +22,25 @@ const homeSlides: readonly ReelSlide[] = [
   {
     ...show,
     title: "The crowd",
-    accent: "takes over.",
+    accent: "the crowd takes over.",
     lede: "Concerts, exhibitions, trade fairs, and corporate and institutional events.",
   },
   {
     ...stage,
     title: "Driven by",
-    accent: "creativity.",
+    accent: "driven by creativity.",
     lede: "Campaigns, identities, and the live moment people remember.",
   },
   {
     ...room,
     title: "Before the",
-    accent: "doors open.",
+    accent: "before the doors open.",
     lede: "The room, the stage, and the crew are finished before the first guest arrives.",
   },
   {
     ...hills,
     title: "Rooted in",
-    accent: "experience.",
+    accent: "rooted in experience.",
     lede: "A full-service marketing, events and entertainment company in Addis Ababa.",
   },
 ];
@@ -65,6 +63,7 @@ export function PictureReel({
   const [index, setIndex] = useState(0);
   const [reduce, setReduce] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLElement>(null);
   const seen = useRef(true);
   const count = slides.length;
@@ -114,12 +113,10 @@ export function PictureReel({
   }, [go, index]);
 
   useEffect(() => {
-    if (reduce || paused) return;
+    if (reduce || paused || held) return;
     const id = window.setInterval(() => go(index + 1), 5600);
     return () => window.clearInterval(id);
-  }, [go, index, paused, poster, reduce]);
-
-  const next = slides[(index + 1) % count];
+  }, [go, held, index, paused, poster, reduce]);
 
   if (poster) {
     return (
@@ -128,65 +125,76 @@ export function PictureReel({
         tabIndex={0}
         aria-roledescription="carousel"
         aria-label="Pictures"
-        className="relative isolate overflow-hidden bg-sand text-green"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
-        }}
+        className="on-green relative isolate min-h-[100dvh] overflow-hidden bg-green text-ivory"
       >
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-[46%] opacity-50 blur-3xl">
-          <img src={current.image} alt="" className="h-full w-full object-cover" />
+        {slides.map((slide, item) => (
+          <img
+            key={slide.image}
+            src={slide.image}
+            alt=""
+            fetchPriority={item === 0 ? "high" : "auto"}
+            decoding="async"
+            draggable={false}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${slide.focus ?? "object-center"} ${item === index ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(8,14,10,0.5) 0%, rgba(8,14,10,0.05) 24%, transparent 42%, rgba(8,14,10,0.62) 100%), linear-gradient(90deg, rgba(8,14,10,0.58) 0%, rgba(8,14,10,0.22) 42%, rgba(8,14,10,0.08) 72%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[90rem] flex-col justify-end px-5 pt-32 pb-28 md:px-12 md:pb-32">
+          <p className="ui text-[12px] font-semibold tracking-[0.28em] text-ivory/90 uppercase">Marketing · Events · Entertainment</p>
+          <h1 key={current.accent} className="mt-6 max-w-[14ch] font-[family-name:var(--font-montserrat)] text-[clamp(3.4rem,8vw,7.2rem)] leading-[0.88] font-extrabold tracking-[-0.045em] text-ivory">
+            we are
+            <span className="mt-1 block text-lime">{current.accent}</span>
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-ivory/85 md:text-lg">{current.lede}</p>
         </div>
-        <div className="relative z-10 mx-auto grid max-w-[90rem] items-center gap-10 px-5 pt-32 pb-16 md:grid-cols-2 md:px-12 md:pt-36 md:pb-20">
-          <div>
-            <p className="ui text-[13px] font-semibold tracking-[0.22em] text-forest uppercase">{eyebrow}</p>
-            <h1 key={current.accent} className="mt-5 max-w-[12ch] font-[family-name:var(--font-source)] text-[clamp(3.2rem,6vw,5.4rem)] leading-[0.92] font-normal tracking-[-0.03em] text-green">
-              {current.title}
-              <span className="mt-1 block">{current.accent}</span>
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-green/80">{current.lede}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/inquire" className="btn bg-lime text-green hover:bg-ivory">
-                Let&apos;s talk
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
-              <Link href="/work" className="ui font-semibold text-green underline decoration-lime decoration-2 underline-offset-4">
-                See the work
-              </Link>
+        {current.credit ? (
+          <p className="absolute right-5 bottom-24 z-20 max-w-[16rem] text-right text-[10px] leading-snug tracking-wide text-ivory/70 md:right-12">{current.credit}</p>
+        ) : null}
+        <div
+          className="absolute inset-x-0 bottom-0 z-20"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+          }}
+        >
+          <div className="mx-auto flex max-w-[90rem] items-center gap-6 px-5 py-6 md:px-12 md:py-8">
+            <p className="ui shrink-0 text-sm font-semibold tracking-[0.12em] text-ivory">
+              {String(index + 1).padStart(2, "0")}
+              <span className="text-ivory/45"> / {String(count).padStart(2, "0")}</span>
+            </p>
+            <div className="flex flex-1 items-center justify-center gap-2" role="tablist" aria-label="Hero pictures">
+              {slides.map((slide, item) => (
+                <button
+                  key={slide.accent}
+                  type="button"
+                  role="tab"
+                  aria-selected={item === index}
+                  aria-label={`Show picture ${item + 1}: we are ${slide.accent}`}
+                  onClick={() => go(item)}
+                  className={`h-[3px] cursor-pointer rounded-full transition-all ${item === index ? "w-12 bg-lime" : "w-8 bg-ivory/35"}`}
+                />
+              ))}
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2" role="tablist" aria-label="Hero pictures">
-                {slides.map((slide, item) => (
-                  <button
-                    key={slide.accent}
-                    type="button"
-                    role="tab"
-                    aria-selected={item === index}
-                    aria-label={`Show picture ${item + 1}: ${slide.title} ${slide.accent}`}
-                    onClick={() => go(item)}
-                    className={`cursor-pointer rounded-full transition-all ${item === index ? "h-2.5 w-8 bg-lime" : "h-2.5 w-2.5 bg-green/25"}`}
-                  />
-                ))}
-              </div>
-              <button type="button" aria-label="Previous picture" onClick={() => go(index - 1)} className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-green/20 text-green hover:bg-lime">
+            <div className="flex shrink-0 gap-2">
+              <button type="button" aria-pressed={held} aria-label={held ? "Play pictures" : "Pause pictures"} onClick={() => setHeld((value) => !value)} className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green">
+                {held ? <Play size={16} weight="fill" /> : <Pause size={16} weight="fill" />}
+              </button>
+              <button type="button" aria-label="Previous picture" onClick={() => go(index - 1)} className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green">
                 <CaretLeft size={18} />
               </button>
-              <button type="button" aria-label="Next picture" onClick={() => go(index + 1)} className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-green/20 text-green hover:bg-lime">
+              <button type="button" aria-label="Next picture" onClick={() => go(index + 1)} className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green">
                 <CaretRight size={18} />
               </button>
             </div>
-          </div>
-          <div>
-            <div className="relative mx-auto h-[28rem] w-full max-w-xl sm:h-[32rem]">
-              <img src={next.image} alt="" className="absolute top-8 left-0 z-10 h-48 w-36 rounded-[1.25rem] object-cover shadow-[0_22px_44px_rgba(18,52,29,0.18)] ring-8 ring-sand sm:h-60 sm:w-44" />
-              <img key={current.image} src={current.image} alt="" className={`absolute top-0 right-0 h-[22rem] w-[78%] rounded-[1.35rem] object-cover sm:h-[26rem] ${current.focus ?? "object-[center_40%]"}`} />
-              <LogoMark className="pointer-events-none absolute top-4 right-4 z-20 h-14 w-14 text-lime sm:h-16 sm:w-16" />
-            </div>
-            {current.credit ? <p className="mt-3 text-right text-[11px] tracking-wide text-forest">{current.credit}</p> : null}
           </div>
         </div>
       </header>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FilmRail } from "@/components/film-rail";
 import { InquireForm } from "@/components/inquire-form";
+import { SocialLinks, StudioMail } from "@/components/social-links";
 
 const holds = [
   { id: "brief-name", index: "01", line: "Who is asking.", note: "The name, and the organisation the day is for." },
@@ -44,6 +45,13 @@ export function InquireStage() {
         <p className="mt-8 max-w-md text-sm">
           Addis Ababa, and the rooms this city actually has. Large days need months. A small room still needs a second plan.
         </p>
+        <div className="mt-8 border-t border-green/15 pt-6">
+          <p className="text-sm text-forest">Or write the studio directly.</p>
+          <StudioMail className="mt-2 inline-block text-lg text-green underline decoration-lime decoration-2 underline-offset-4" />
+          <div className="mt-4">
+            <SocialLinks tone="green" />
+          </div>
+        </div>
       </div>
       <FilmRail />
     </div>

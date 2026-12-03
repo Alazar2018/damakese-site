@@ -1,25 +1,33 @@
-import { BrandMark, valueMarks } from "@/components/brand-marks";
 import { values } from "@/lib/content";
 
-export function AboutValues() {
+export function AboutValues({
+  eyebrow = "How we behave",
+  title = "Five ways the day is kept.",
+}: {
+  eyebrow?: string;
+  title?: string;
+}) {
   return (
     <section className="bg-white">
-      <div className="mx-auto flex max-w-[90rem] flex-col gap-12 px-5 py-16 md:px-12 md:py-24">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <p className="eyebrow">How we behave</p>
-          <h2 className="display text-4xl text-green md:text-5xl">Five ways the day is kept.</h2>
+      <div className="mx-auto grid max-w-[90rem] gap-10 px-5 py-16 md:px-12 md:py-24 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 className="display mt-4 max-w-xs text-4xl text-green md:text-6xl">{title}</h2>
+          <span className="rule mt-8" />
         </div>
-        <ul className="grid list-none gap-6 md:grid-cols-2">
-          {values.map((value, index) => (
-            <li key={value.index} className="fade-up h-full" style={{ animationDelay: `${index * 80}ms` }}>
-              <article className="flex h-full flex-col gap-3 rounded-[1.15rem] bg-sand p-6 text-green shadow-[0_8px_24px_rgba(18,52,29,0.06)]">
-                <BrandMark d={valueMarks[index]} delay={index * 120} />
-                <h3 className="display text-2xl text-green">{value.title}</h3>
-                <p className="max-w-[var(--measure)] text-base leading-relaxed">{value.body}</p>
-              </article>
+        <ol className="lg:col-span-8">
+          {values.map((value) => (
+            <li key={value.index} className="group border-t border-green/15 last:border-b">
+              <div className="grid grid-cols-[3.25rem_1fr] gap-4 py-7 transition duration-200 group-hover:bg-lime/15 md:grid-cols-[4.5rem_1fr] md:px-5">
+                <span className="display text-2xl text-lime md:text-3xl">{value.index}</span>
+                <div>
+                  <h3 className="display text-2xl text-green transition-transform duration-200 group-hover:translate-x-1 md:text-4xl">{value.title}</h3>
+                  <p className="mt-3 max-w-xl text-base leading-relaxed text-ink/80 md:text-lg">{value.body}</p>
+                </div>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

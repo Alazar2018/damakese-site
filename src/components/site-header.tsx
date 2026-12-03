@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CaretDown, List, X } from "@phosphor-icons/react";
 import { Logo } from "@/components/logo";
+import { SocialLinks, StudioMail } from "@/components/social-links";
 import { disciplines } from "@/lib/content";
 import { addisTime } from "@/lib/format";
 import { useDesk } from "@/lib/store";
@@ -90,7 +91,7 @@ export function SiteHeader() {
   }, [open, servicesOpen]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 bg-green text-ivory transition-shadow duration-300 ${scrolled ? "shadow-[0_16px_40px_rgba(8,22,14,0.35)]" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 text-ivory transition-[background-color,box-shadow] duration-300 ${pathname === "/" && !scrolled && !open ? "bg-transparent" : "bg-green"} ${scrolled ? "shadow-[0_16px_40px_rgba(8,22,14,0.35)]" : ""}`}>
       <div className="mx-auto flex h-24 max-w-[90rem] items-center justify-between gap-8 px-5 md:px-12">
         <Link href="/" className="block shrink-0" aria-label="Damakese, home">
           <Logo ink="#F6F7F3" className="h-14 w-auto md:h-16" />
@@ -239,6 +240,10 @@ export function SiteHeader() {
           <Link href="/inquire" className="btn mt-6 w-full bg-lime text-green hover:bg-ivory">
             Let&apos;s talk
           </Link>
+          <StudioMail className="mt-5 block break-all text-sm text-lime underline decoration-lime/40 underline-offset-4" />
+          <div className="mt-4">
+            <SocialLinks />
+          </div>
         </nav>
       ) : null}
     </header>

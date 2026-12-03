@@ -1,75 +1,39 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CountUp } from "@/components/count-up";
-import { partnerSectors, partners, type PartnerSector } from "@/lib/content";
+import { clientMarks } from "@/lib/content";
 import { useDesk } from "@/lib/store";
 
-function PartnerWord({ name }: { name: string }) {
-  return (
-    <span className="ui max-w-[16rem] text-center text-[13px] font-semibold tracking-[0.18em] text-forest/55 uppercase transition-colors duration-300 group-hover:text-green">
-      {name}
-    </span>
-  );
-}
-
-export function PartnerMarks({ quiet = false }: { quiet?: boolean }) {
+export function ClientMarks() {
   const { events } = useDesk();
-  const [sector, setSector] = useState<PartnerSector>("All");
   const named = useMemo(() => {
+    const known = new Set(clientMarks.map((mark) => mark.name.trim().toLowerCase()));
     const seen = new Set<string>();
     return events
       .filter((event) => event.visibility === "public" && event.client.trim())
       .filter((event) => {
         const key = event.client.trim().toLowerCase();
-        if (seen.has(key)) return false;
+        if (known.has(key) || seen.has(key)) return false;
         seen.add(key);
         return true;
       });
   }, [events]);
-  const shown = sector === "All" ? partners : partners.filter((item) => item.sector === sector);
-  const marks = [
-    ...named.map((event) => ({ key: event.id, name: event.client, title: event.kind })),
-    ...shown.map((item) => ({ key: item.name, name: item.name, title: item.line })),
-  ];
-  const visible = quiet ? marks.slice(0, 8) : marks;
 
   return (
-    <>
-      {quiet ? null : (
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter who we work with">
-        {partnerSectors.map((item) => {
-          const selected = sector === item;
-          return (
-            <button
-              key={item}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setSector(item)}
-              className={`ui min-h-11 cursor-pointer rounded-full px-5 text-sm font-medium ${
-                selected ? "bg-lime text-green" : "border border-green/20 bg-sand text-green"
-              }`}
-            >
-              {item}
-            </button>
-          );
-        })}
-      </div>
-      )}
-      <ul className={`grid grid-cols-2 gap-3 ${quiet ? "md:grid-cols-4" : "mt-10 md:grid-cols-3 lg:grid-cols-4"}`}>
-        {visible.map((item) => (
-          <li key={item.key} className="bento-tile mark-tile group flex min-h-24 items-center justify-center bg-sand px-4 py-5" title={item.title}>
-            <PartnerWord name={item.name} />
-          </li>
-        ))}
-      </ul>
-      {quiet ? null : (
-      <p className="mt-8 max-w-2xl text-sm">
-        One set, one ink. A real mark replaces the name when that day is public and can carry it.
-      </p>
-      )}
-    </>
+    <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden bg-green/10 sm:grid-cols-3 lg:grid-cols-4">
+      {clientMarks.map((mark) => (
+        <li key={mark.src} className="group flex h-44 flex-col items-center justify-center bg-white px-5 py-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(18,52,29,0.08)] sm:h-52">
+          <img src={mark.src} alt={mark.name} className="max-h-24 w-full object-contain transition duration-300 group-hover:scale-[1.04]" />
+          <span className="ui mt-3 text-center text-[11px] font-semibold tracking-[0.14em] text-forest uppercase">{mark.short}</span>
+        </li>
+      ))}
+      {named.map((event) => (
+        <li key={event.id} className="flex h-36 items-center justify-center bg-white px-6 py-4 text-center sm:h-44" title={event.kind}>
+          <span className="ui text-[13px] font-semibold tracking-[0.16em] text-green uppercase">{event.client}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -103,7 +67,8 @@ export function ClientsWall() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-[90rem] px-5 py-12 md:px-12 md:py-16">
-          <PartnerMarks />
+          <ClientMarks />
+          <p className="mt-8 max-w-2xl text-sm text-forest">The marks of the organisations the work has stood beside.</p>
         </div>
       </section>
     </>

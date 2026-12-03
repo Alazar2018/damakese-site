@@ -332,6 +332,22 @@ export const workPieces: WorkPiece[] = [
   },
 ];
 
+export const clientMarks: { name: string; short: string; src: string }[] = [
+  { name: "Vortex Visual Electronics", short: "Vortex Visual", src: "/clients/vortex-visual.png" },
+  { name: "Sheger Wedding Store", short: "Sheger", src: "/clients/sheger.png" },
+  { name: "Addis Jazz Festival", short: "Addis Jazz", src: "/clients/addis-jazz.png" },
+  { name: "Selam Ethiopia", short: "Selam Ethiopia", src: "/clients/selam-ethiopia.png" },
+  { name: "Ethiopian Gastronomy Festival Expo", short: "Gastronomy Expo", src: "/clients/gastronomy-expo.png" },
+  { name: "Golden Plate Restaurant", short: "Golden Plate", src: "/clients/golden-plate.png" },
+  { name: "Heni's", short: "Heni's", src: "/clients/henis.png" },
+  { name: "Zeleman", short: "Zeleman", src: "/clients/zeleman.png" },
+  { name: "Craft Addis", short: "Craft Addis", src: "/clients/craft-addis.png" },
+  { name: "Addis Ababa City Administration Bureau of Youth and Sport", short: "Youth and Sport", src: "/clients/youth-sport.png" },
+  { name: "Addis Ababa City Administration Labor and Skills Bureau", short: "Labor and Skills", src: "/clients/labor-skills.png" },
+  { name: "Office of the Mayor, Addis Ababa", short: "Office of the Mayor", src: "/clients/office-of-the-mayor.png" },
+  { name: "Addis Ababa Tourism Commission", short: "Tourism Commission", src: "/clients/aatc.png" },
+];
+
 export const partnerSectors = ["All", "Brands", "Live", "Institutions", "Exhibitions"] as const;
 export type PartnerSector = (typeof partnerSectors)[number];
 

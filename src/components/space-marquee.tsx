@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, SquaresFour, X } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { frames } from "@/lib/photos";
 
@@ -175,23 +175,8 @@ export function SpaceMarquee({
           })}
         </div>
       </div>
-      <div className={`mx-auto flex max-w-xl items-center justify-center gap-6 px-5 pt-3 pb-4 ${bottomClass}`}>
-        <ul className="flex items-center gap-3" aria-hidden>
-          {[
-            "M8 11a4 4 0 1 1 8 0v3a4 4 0 1 1-8 0zm4 7v3M8 21h8",
-            "M5 19h14M8 19V9l4-4 4 4v10",
-            "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 20c.6-2.4 2.4-4 5-4s4.4 1.6 5 4m2-4c2.2.3 3.8 1.6 4 4",
-            "M6 7h12v12H6zM6 11h12M10 7V5M14 7V5",
-          ].map((d, index) => (
-            <li key={d} className="icon-avatar" style={{ animationDelay: `${index * 180}ms` }}>
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path className="icon-draw" style={{ animationDelay: `${index * 180}ms` }} d={d} />
-              </svg>
-            </li>
-          ))}
-        </ul>
+      <div className={`mx-auto flex max-w-xl items-center justify-center px-5 pt-3 pb-4 ${bottomClass}`}>
         <button type="button" className="btn btn-solid" onClick={() => setGallery(true)}>
-          <SquaresFour size={16} />
           See all
         </button>
       </div>

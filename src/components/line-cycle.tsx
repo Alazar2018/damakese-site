@@ -36,8 +36,8 @@ export function LineCycle({ lines }: { lines: readonly string[] }) {
                 type="button"
                 aria-current={item === index ? "true" : undefined}
                 onClick={() => setIndex(item)}
-                className={`display cursor-pointer text-left text-3xl leading-[1.05] transition-colors duration-300 sm:text-5xl md:text-6xl ${
-                  active ? "text-lime" : "text-ivory/35"
+                className={`display cursor-pointer text-left text-3xl leading-[1.05] transition duration-300 sm:text-5xl md:text-6xl ${
+                  active ? "text-lime underline decoration-lime decoration-2 underline-offset-[0.18em]" : "text-ivory/35 hover:text-ivory/70"
                 }`}
               >
                 {line}

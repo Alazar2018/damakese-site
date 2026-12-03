@@ -1,15 +1,17 @@
 "use client";
 
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
-import { BrandMark, valueMarks } from "@/components/brand-marks";
+import { AboutValues } from "@/components/about-values";
+import { ClientMarks } from "@/components/clients-wall";
 import { CountUp } from "@/components/count-up";
 import { HomeHero } from "@/components/home-hero";
 import { LogoMark } from "@/components/logo";
 import { LineCycle } from "@/components/line-cycle";
 import { Reveal } from "@/components/marks";
 import { SiteFooter } from "@/components/site-footer";
+import { SocialLinks, StudioMail } from "@/components/social-links";
 import { SiteHeader } from "@/components/site-header";
 import { rooms, SpaceMarquee } from "@/components/space-marquee";
 import {
@@ -18,7 +20,6 @@ import {
   faqs,
   laneForKind,
   manifesto,
-  values,
   workLanes,
   workPieces,
   type WorkLane,
@@ -152,8 +153,9 @@ export function HomeView() {
                   <p className="ui text-xs font-medium tracking-[0.16em] text-lime uppercase">{active.index}</p>
                   <h3 className="display mt-3 max-w-xl text-3xl text-ivory md:text-4xl">{active.line}</h3>
                   <p className="mt-4 max-w-[var(--measure)] text-lg leading-relaxed text-ivory/85">{active.body}</p>
-                  <Link href="/practice" className="ui mt-6 font-semibold text-lime underline decoration-lime decoration-2 underline-offset-4">
+                  <Link href={`/practice#${active.id}`} className="ui mt-6 inline-flex items-center gap-2 font-semibold text-lime underline decoration-lime decoration-2 underline-offset-4">
                     See the practice
+                    <ArrowUpRight size={16} />
                   </Link>
                 </div>
               </article>
@@ -161,25 +163,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="logo-field bg-sand">
-          <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
-            <Reveal>
-              <p className="eyebrow">Our values</p>
-              <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-5xl">How the work is kept.</h2>
-            </Reveal>
-            <ul className="mt-12 grid list-none gap-6 md:grid-cols-2">
-              {values.map((value, index) => (
-                <li key={value.index} className="fade-up h-full" style={{ animationDelay: `${index * 80}ms` }}>
-                  <article className="flex h-full flex-col gap-3 rounded-[1.15rem] bg-white p-6 text-green shadow-[0_8px_24px_rgba(18,52,29,0.06)]">
-                    <BrandMark d={valueMarks[index]} delay={index * 120} />
-                    <h3 className="display text-2xl text-green">{value.title}</h3>
-                    <p className="max-w-[var(--measure)] text-base leading-relaxed">{value.body}</p>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <AboutValues eyebrow="Our values" title="How the work is kept." />
 
         <section className="bg-sand">
           <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
@@ -215,15 +199,37 @@ export function HomeView() {
                   <div className="overflow-hidden rounded-[1.35rem] bg-green">
                     <img src={piece.image} alt={piece.alt} className="photo-zoom aspect-[16/10] max-h-52 w-full object-cover" />
                   </div>
-                  <p className="ui mt-4 text-xs font-medium tracking-[0.14em] text-forest uppercase">{piece.badge}</p>
-                  <h3 className="mt-2 text-2xl text-green italic">{piece.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink/80">{piece.line}</p>
+                  <div className="mt-4 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="ui text-xs font-medium tracking-[0.14em] text-forest uppercase">{piece.badge}</p>
+                      <h3 className="mt-2 text-2xl text-green italic">{piece.title}</h3>
+                      <p className="mt-2 leading-relaxed text-ink/80">{piece.line}</p>
+                    </div>
+                    <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-green/15 text-green transition duration-200 group-hover:-translate-y-0.5 group-hover:border-lime group-hover:bg-lime">
+                      <ArrowUpRight size={16} />
+                    </span>
+                  </div>
                 </Link>
               ))}
             </div>
             <Link href="/work" className="btn btn-solid mt-8">
               The full shelf
             </Link>
+          </div>
+        </section>
+
+        <section className="bg-white">
+          <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow">Clients</p>
+                <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-6xl">The company we keep.</h2>
+              </div>
+              <Link href="/clients" className="ui font-semibold text-green underline decoration-lime decoration-2 underline-offset-4">
+                All clients
+              </Link>
+            </div>
+            <ClientMarks />
           </div>
         </section>
 
@@ -237,6 +243,10 @@ export function HomeView() {
                 Contact us
                 <ArrowRight size={16} />
               </Link>
+              <StudioMail className="mt-6 block break-all text-lg text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime" />
+              <div className="mt-5">
+                <SocialLinks />
+              </div>
             </div>
             <ul className="grid w-fit grid-cols-2 gap-4 md:col-span-5 md:justify-self-end" aria-hidden>
               {briefMarks.map((d, index) => (
