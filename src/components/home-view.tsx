@@ -64,7 +64,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="bg-white">
+        <section className="linen">
           <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
             <Reveal>
               <p className="eyebrow">About us</p>
@@ -74,40 +74,40 @@ export function HomeView() {
                 About the company
               </Link>
             </Reveal>
-            <dl className="mt-14 grid border-t border-green/15 md:grid-cols-3">
-              <div className="border-b border-green/15 py-8 md:border-r md:border-b-0 md:pr-8">
+            <dl className="mt-14 grid overflow-hidden rounded-[1.4rem] bg-green text-ivory shadow-[0_18px_40px_rgba(18,52,29,0.12)] md:grid-cols-3">
+              <div className="border-b border-ivory/15 px-6 py-8 md:border-r md:border-b-0">
                 <dt className="display text-5xl text-lime md:text-7xl">
                   <CountUp to={9} />
                 </dt>
-                <dd className="mt-3 max-w-xs text-lg">years of industry experience across the team.</dd>
+                <dd className="mt-3 max-w-xs text-base text-ivory/80 md:text-lg">years of industry experience across the team.</dd>
               </div>
-              <div className="border-b border-green/15 py-8 md:border-r md:border-b-0 md:px-8">
-                <dt className="display text-5xl text-green md:text-7xl">4</dt>
-                <dd className="mt-3 max-w-xs text-lg">ways the work shows up.</dd>
+              <div className="border-b border-ivory/15 px-6 py-8 md:border-r md:border-b-0">
+                <dt className="display text-5xl text-lime md:text-7xl">4</dt>
+                <dd className="mt-3 max-w-xs text-base text-ivory/80 md:text-lg">ways the work shows up.</dd>
               </div>
-              <div className="py-8 md:pl-8">
-                <dt className="display text-4xl text-green md:text-6xl">Addis</dt>
-                <dd className="mt-3 max-w-xs text-lg">Ababa is home. The programme can travel when the brief does.</dd>
+              <div className="px-6 py-8">
+                <dt className="display text-4xl text-ivory md:text-6xl">Addis</dt>
+                <dd className="mt-3 max-w-xs text-base text-ivory/80 md:text-lg">Ababa is home. The programme can travel when the brief does.</dd>
               </div>
             </dl>
           </div>
         </section>
 
-        <section className="bg-sand">
+        <section className="on-green grain bg-green text-ivory">
           <div className="mx-auto grid max-w-[90rem] items-start gap-8 px-5 py-14 md:px-12 md:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.85fr)] lg:gap-16">
             <div>
               <Reveal>
                 <p className="eyebrow">What we do</p>
-                <h2 className="display mt-4 max-w-xl text-3xl text-green md:text-6xl">Each brief starts with a question.</h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed md:mt-6 md:text-lg">
+                <h2 className="display mt-4 max-w-xl text-3xl md:text-6xl">Each brief starts with a question.</h2>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/80 md:mt-6 md:text-lg">
                   A brand finding its voice. A campaign that gives people a reason to take part. A stage ready for the first cue.
                 </p>
               </Reveal>
-              <ul className="mt-8 border-t border-green/15">
+              <ul className="mt-8 border-t border-ivory/20">
                 {disciplines.map((item, index) => {
                   const open = index === practice;
                   return (
-                    <li key={item.id} className="border-b border-green/15" onMouseEnter={() => setPractice(index)}>
+                    <li key={item.id} className="border-b border-ivory/20" onMouseEnter={() => setPractice(index)}>
                       <button
                         type="button"
                         aria-expanded={open}
@@ -116,16 +116,16 @@ export function HomeView() {
                         className="flex w-full cursor-pointer items-baseline gap-4 py-4 text-left md:py-5"
                       >
                         <span className="ui w-8 shrink-0 text-xs font-semibold tracking-[0.14em] text-lime">{item.index}</span>
-                        <span className={`display text-xl leading-tight transition-colors duration-200 md:text-3xl ${open ? "text-green" : "text-green/40"}`}>
+                        <span className={`display text-xl leading-tight transition-colors duration-200 md:text-3xl ${open ? "text-lime" : "text-ivory/40"}`}>
                           {item.title}
                         </span>
                       </button>
                       <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                         <div className="overflow-hidden" inert={!open} aria-hidden={!open}>
                           <div className="pb-5 pl-12">
-                            <p className="max-w-md text-base leading-relaxed text-ink/80 lg:sr-only">{item.line}</p>
+                            <p className="max-w-md text-base leading-relaxed text-ivory/80 lg:sr-only">{item.line}</p>
                             <img src={item.image} alt="" className="mt-3 h-36 w-full rounded-2xl object-cover lg:hidden" />
-                            <Link href={`/practice#${item.id}`} tabIndex={open ? 0 : -1} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green">
+                            <Link href={`/practice#${item.id}`} tabIndex={open ? 0 : -1} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-lime">
                               See the practice
                               <ArrowUpRight size={15} />
                             </Link>
@@ -141,8 +141,8 @@ export function HomeView() {
               <div className="overflow-hidden rounded-[1.35rem] bg-green">
                 <img key={current.id} src={current.image} alt={current.imageAlt} className="photo-zoom aspect-[4/5] w-full object-cover" />
               </div>
-              <p className="mt-5 max-w-sm text-2xl leading-snug text-green">{current.line}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green">
+              <p className="mt-5 max-w-sm text-2xl leading-snug text-ivory">{current.line}</p>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-lime">
                 See the practice
                 <ArrowUpRight size={15} className="transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
@@ -152,7 +152,7 @@ export function HomeView() {
 
         <AboutValues eyebrow="Our values" title="How the work is kept." />
 
-        <section className="bg-sand">
+        <section className="linen">
           <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
             <Reveal>
               <p className="eyebrow">Selected projects</p>
@@ -169,7 +169,7 @@ export function HomeView() {
                     aria-selected={selected}
                     onClick={() => setLane(item)}
                     className={`ui min-h-11 cursor-pointer rounded-full px-5 text-sm font-medium ${
-                      selected ? "bg-lime text-green" : "border border-green/20 bg-sand text-green"
+                      selected ? "bg-lime text-green" : "border border-green/15 bg-white/80 text-green"
                     }`}
                   >
                     {item}
@@ -182,11 +182,11 @@ export function HomeView() {
             </p>
             <div className="mt-10 grid items-start gap-8 md:grid-cols-3">
               {shown.map((piece) => (
-                <Link key={piece.id} href="/work" className="group block">
-                  <div className="overflow-hidden rounded-[1.35rem] bg-green">
+                <Link key={piece.id} href="/work" className="group block rounded-[1.4rem] bg-white p-3 shadow-[0_16px_36px_rgba(18,52,29,0.08)]">
+                  <div className="overflow-hidden rounded-[1.05rem] bg-green">
                     <img src={piece.image} alt={piece.alt} className="photo-zoom aspect-[16/10] max-h-52 w-full object-cover" />
                   </div>
-                  <div className="mt-4 flex items-start justify-between gap-4">
+                  <div className="mt-4 flex items-start justify-between gap-4 px-2 pb-2">
                     <div>
                       <p className="ui text-xs font-medium tracking-[0.14em] text-forest uppercase">{piece.badge}</p>
                       <h3 className="mt-2 text-2xl text-green italic">{piece.title}</h3>
@@ -205,7 +205,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="bg-white">
+        <section className="linen-lime">
           <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -236,7 +236,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="bg-sand">
+        <section className="linen">
           <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-16 md:px-12 md:py-24 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
               <p className="eyebrow">Before you write</p>

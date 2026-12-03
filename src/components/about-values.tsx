@@ -8,7 +8,7 @@ export function AboutValues({
   title?: string;
 }) {
   return (
-    <section className="bg-white">
+    <section className="linen">
       <div className="mx-auto grid max-w-[90rem] gap-10 px-5 py-16 md:px-12 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <p className="eyebrow">{eyebrow}</p>
