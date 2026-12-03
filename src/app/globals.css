@@ -875,7 +875,7 @@ body {
 
 .client-reel {
   overflow: hidden;
-  padding-block: 2.25rem;
+  padding-block: 1.5rem 3rem;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 

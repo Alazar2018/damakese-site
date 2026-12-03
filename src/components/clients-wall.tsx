@@ -7,7 +7,7 @@ export function ClientMarks() {
   const loop = [...clientMarks, ...clientMarks];
 
   return (
-    <div className="client-reel relative left-1/2 mt-10 w-screen -translate-x-1/2" aria-label="Clients">
+    <div className="client-reel relative left-1/2 mt-6 w-screen -translate-x-1/2" aria-label="Clients">
       <ul className="client-reel-track flex w-max items-center gap-6">
         {loop.map((mark, index) => (
           <li key={`${mark.src}-${index}`} className="client-coin">

@@ -8,6 +8,7 @@ import { ClientMarks } from "@/components/clients-wall";
 import { CountUp } from "@/components/count-up";
 import { HomeHero } from "@/components/home-hero";
 import { LineCycle } from "@/components/line-cycle";
+import { LogoMark } from "@/components/logo";
 import { Reveal } from "@/components/marks";
 import { SiteFooter } from "@/components/site-footer";
 import { SocialLinks, StudioMail } from "@/components/social-links";
@@ -207,7 +208,7 @@ export function HomeView() {
         </section>
 
         <section className="on-green bg-green text-ivory">
-          <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 pt-14 md:px-12 md:pt-20">
+          <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 pt-10 md:px-12 md:pt-14">
             <div>
               <p className="eyebrow">Clients</p>
               <h2 className="display mt-4 max-w-3xl text-3xl text-ivory md:text-6xl">The company we keep.</h2>
@@ -220,16 +221,21 @@ export function HomeView() {
         </section>
 
         <section className="bg-ivory text-green">
-          <div className="mx-auto max-w-[90rem] px-5 py-12 md:px-12 md:py-28">
-            <p className="eyebrow">The next brief</p>
-            <h2 className="display mt-4 max-w-3xl text-3xl leading-[1.05] text-green md:text-6xl md:leading-[1.02]">Tell us the date, and what that day has to achieve.</h2>
-            <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-green hover:text-ivory">
-              Contact us
-              <ArrowRight size={16} />
-            </Link>
-            <StudioMail className="mt-6 block break-all text-lg text-green underline decoration-green/30 underline-offset-4 hover:decoration-green" />
-            <div className="mt-5">
-              <SocialLinks tone="green" />
+          <div className="mx-auto grid max-w-[90rem] items-center gap-10 px-5 py-12 md:grid-cols-2 md:px-12 md:py-28">
+            <div>
+              <p className="eyebrow">The next brief</p>
+              <h2 className="display mt-4 max-w-3xl text-3xl leading-[1.05] text-green md:text-6xl md:leading-[1.02]">Tell us the date, and what that day has to achieve.</h2>
+              <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-green hover:text-ivory">
+                Contact us
+                <ArrowRight size={16} />
+              </Link>
+              <StudioMail className="mt-6 block break-all text-lg text-green underline decoration-green/30 underline-offset-4 hover:decoration-green" />
+              <div className="mt-5">
+                <SocialLinks tone="green" />
+              </div>
+            </div>
+            <div className="flex justify-center md:justify-end" aria-hidden>
+              <LogoMark className="h-36 w-36 text-green md:h-72 md:w-72" />
             </div>
           </div>
         </section>
