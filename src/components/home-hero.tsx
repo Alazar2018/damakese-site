@@ -142,15 +142,14 @@ export function PictureReel({
           aria-hidden
           className="absolute inset-0"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(8,14,10,0.5) 0%, rgba(8,14,10,0.05) 24%, transparent 42%, rgba(8,14,10,0.62) 100%), linear-gradient(90deg, rgba(8,14,10,0.58) 0%, rgba(8,14,10,0.22) 42%, rgba(8,14,10,0.08) 72%)",
+            background: "linear-gradient(0deg, rgba(18,52,29,0.85) 0%, rgba(18,52,29,0.4) 28%, transparent 45%)",
           }}
         />
         <div className="relative z-10 mx-auto flex min-h-[78dvh] max-w-[90rem] flex-col justify-end px-5 pt-24 pb-24 md:min-h-[100dvh] md:px-12 md:pt-32 md:pb-32">
           <p className="ui text-[11px] font-semibold tracking-[0.22em] text-ivory/90 uppercase md:text-[12px] md:tracking-[0.28em]">Marketing · Events · Entertainment</p>
-          <h1 key={current.accent} className="mt-4 max-w-[14ch] font-[family-name:var(--font-montserrat)] text-[clamp(2.05rem,7vw,7.2rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-ivory md:mt-6">
+          <h1 key={current.accent} className="mt-4 max-w-[14ch] font-[family-name:var(--font-montserrat)] text-[clamp(2.05rem,7vw,7.2rem)] leading-[0.92] font-semibold tracking-[-0.012em] text-ivory md:mt-6">
             we are
-            <span className="mt-1 block text-lime">{current.accent}</span>
+            <span className="mt-1 block text-ivory">{current.accent}</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ivory/85 md:mt-6 md:text-lg">{current.lede}</p>
           {current.credit ? (

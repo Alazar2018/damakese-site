@@ -81,9 +81,6 @@ export function WorkArchive() {
             })}
           </div>
         </div>
-        <p className="mt-6 max-w-2xl">
-          Marketing, branding, events, and concerts. The same four shelves as the homepage. A client’s name goes on a card when that day is on the public book.
-        </p>
       </div>
 
       <div className="mx-auto max-w-[90rem] columns-1 gap-4 px-5 pb-20 md:columns-2 md:px-12 xl:columns-3 md:pb-28">

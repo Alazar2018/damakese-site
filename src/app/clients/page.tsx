@@ -27,7 +27,6 @@ export default function ClientsPage() {
           <div className="mx-auto flex max-w-[90rem] flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-12 md:py-20">
             <div>
               <h2 className="display max-w-2xl text-4xl md:text-5xl">Your brand, in the room.</h2>
-              <p className="mt-4 max-w-xl text-ivory/80">Every brief starts with what the work has to achieve.</p>
             </div>
             <Link href="/inquire" className="btn btn-inverse">
               Let&apos;s talk

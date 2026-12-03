@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { FilmRail } from "@/components/film-rail";
 import { InteriorHero } from "@/components/interior-hero";
 import { AboutValues } from "@/components/about-values";
-import { CallReasons } from "@/components/call-reasons";
 import { Reveal } from "@/components/marks";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { aboutCopy, mission, vision } from "@/lib/content";
+import { aboutCopy } from "@/lib/content";
 import { frames } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -43,10 +41,9 @@ export default function AboutPage() {
                 className="aspect-[4/3] h-full w-full object-cover object-[center_40%]"
               />
               <div className="flex flex-col justify-center gap-5 px-8 py-12 md:px-14 md:py-16">
-                <p className="text-lg">{aboutCopy.opening}</p>
-                <p className="text-lg">{aboutCopy.who}</p>
-                <span className="rule" />
                 <p className="text-xl leading-relaxed text-green">{aboutCopy.years}</p>
+                <span className="rule" />
+                <p className="text-lg">{aboutCopy.who}</p>
               </div>
             </article>
           </div>
@@ -57,21 +54,15 @@ export default function AboutPage() {
             <article className="rounded-[1.25rem] bg-sand p-8 md:p-12">
               <p className="eyebrow">Our mission</p>
               <h2 className="display mt-4 text-4xl text-green md:text-5xl">Communicate clearly. Bring people together.</h2>
-              <p className="mt-6 max-w-[var(--measure)] text-lg leading-relaxed">{mission}</p>
             </article>
             <article className="rounded-[1.25rem] bg-green p-8 text-ivory md:p-12">
               <p className="eyebrow">Our vision</p>
-              <h2 className="display mt-4 text-4xl text-lime md:text-5xl">Original thinking. Dependable work.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-ivory/85">{vision}</p>
+              <h2 className="display mt-4 text-4xl text-ivory md:text-5xl">Original thinking. Dependable work.</h2>
             </article>
           </div>
         </section>
 
         <AboutValues />
-
-        <FilmRail />
-
-        <CallReasons />
       </main>
       <SiteFooter />
     </>

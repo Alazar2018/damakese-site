@@ -30,7 +30,7 @@ export default function WorkPage() {
         <section className="on-green bg-green text-ivory">
           <div className="mx-auto flex max-w-[90rem] flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-12 md:py-20">
             <h2 className="display max-w-2xl text-4xl md:text-5xl">
-              Your brief, <span className="text-lime">next.</span>
+              Your brief, next.
             </h2>
             <Link href="/inquire" className="btn bg-lime text-green hover:bg-ivory">
               Let&apos;s talk

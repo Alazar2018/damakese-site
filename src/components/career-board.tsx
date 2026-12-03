@@ -44,15 +44,15 @@ export function CareerBoard() {
                 <li key={role.slug}>
                   <Link
                     href={`/career/${role.slug}`}
-                    className={`group relative block overflow-hidden rounded-[1.25rem] px-6 py-8 transition duration-300 hover:-translate-y-1 md:px-8 md:py-10 ${
-                      lead ? "bg-lime text-green" : "bg-white text-green shadow-[0_10px_28px_rgba(18,52,29,0.05)]"
+                    className={`group relative block overflow-hidden px-6 py-8 md:px-8 md:py-10 ${
+                      lead ? "bg-green text-ivory" : "bg-sand text-green"
                     }`}
                   >
-                    <span className={`ui text-xs tracking-[0.16em] uppercase ${lead ? "text-forest" : "text-lime"}`}>{`0${index + 1}`} · {role.desk}</span>
+                    <span className={`ui text-xs tracking-[0.16em] uppercase ${lead ? "text-lime" : "text-green"}`}>{`0${index + 1}`} · {role.desk}</span>
                     <span className="display mt-3 block max-w-xl text-2xl md:text-4xl">{role.title}</span>
                     <span className="mt-8 flex items-center justify-between gap-4">
                       <span className="text-sm">{role.type}</span>
-                      <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-500 group-hover:translate-x-1 ${lead ? "bg-green text-lime" : "bg-lime text-green"}`}>
+                      <span className={`inline-flex h-12 w-12 items-center justify-center transition-transform duration-500 group-hover:translate-x-1 ${lead ? "bg-ivory text-green" : "bg-lime text-green"}`}>
                         <ArrowRight size={18} />
                         <span className="sr-only">Open {role.title}</span>
                       </span>
@@ -64,10 +64,8 @@ export function CareerBoard() {
           </ul>
         </div>
 
-        <aside className="rounded-[1.25rem] bg-green p-8 text-ivory lg:col-span-5 lg:mt-16">
+        <aside className="bg-green p-8 text-ivory lg:col-span-5 lg:mt-16">
           <p className="text-lg leading-relaxed text-ivory/85">{aboutCopy.who}</p>
-          <p className="mt-6 text-lg leading-relaxed text-ivory/85">{aboutCopy.years}</p>
-          <p className="mt-6 text-lg leading-relaxed text-ivory/85">{aboutCopy.close}</p>
         </aside>
       </div>
     </section>

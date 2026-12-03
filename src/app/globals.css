@@ -4,7 +4,7 @@
   --green: #12341d;
   --lime: #9cca3b;
   --ivory: #f6f7f3;
-  --sand: #ffffff;
+  --sand: #ede7da;
   --stone: #d6d3c6;
   --ink: #171a18;
   --forest: #1d5a33;
@@ -13,6 +13,14 @@
   --petrol: #17565f;
   --wine: #6e2436;
   --white: #ffffff;
+  --primary: var(--green);
+  --accent: var(--lime);
+  --surface: var(--ivory);
+  --on-primary: var(--ivory);
+  --danger: var(--wine);
+  --warning: var(--amber);
+  --info: var(--petrol);
+  --success: var(--forest);
   --green-80: color-mix(in srgb, var(--green) 80%, var(--ivory));
   --green-60: color-mix(in srgb, var(--green) 60%, var(--ivory));
   --green-40: color-mix(in srgb, var(--green) 40%, var(--ivory));
@@ -113,13 +121,24 @@ body {
   height: 0.38rem;
   margin-right: 0.6rem;
   background: var(--lime);
-  transform: rotate(45deg) translateY(-0.05rem);
-  box-shadow: 0 0 10px rgba(156, 202, 59, 0.7);
   vertical-align: middle;
 }
 
 .on-green .eyebrow {
   color: color-mix(in srgb, var(--ivory) 78%, transparent);
+}
+
+.on-green .eyebrow::before {
+  background: var(--ivory);
+}
+
+.on-lime .eyebrow {
+  color: var(--green);
+}
+
+.on-lime .eyebrow::before {
+  background: var(--green);
+  box-shadow: none;
 }
 
 .rule {
@@ -162,8 +181,7 @@ body {
 }
 
 .on-green.bg-green {
-  background-image: radial-gradient(38rem 38rem at var(--lamp-x) -20%, rgba(156, 202, 59, 0.22), transparent 68%);
-  animation: lamp 18s ease-in-out infinite alternate;
+  background-image: none;
 }
 
 @keyframes lamp {
@@ -352,8 +370,9 @@ body {
   border-color: var(--green-60);
 }
 
-.field .error {
-  color: var(--wine);
+.field .error,
+.error {
+  color: var(--danger);
   font-size: 0.875rem;
 }
 
@@ -530,15 +549,7 @@ body {
 }
 
 .bento-tile {
-  border-radius: 1.35rem;
-  transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 280ms ease;
-}
-
-.bento-tile:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(18, 52, 29, 0.12);
+  border-radius: 0;
 }
 
 @keyframes mark-spin {
@@ -864,7 +875,8 @@ body {
 
 .client-reel {
   overflow: hidden;
-  padding-block: 3.25rem;
+  padding-block: 2.25rem;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .client-reel-track {
@@ -892,18 +904,18 @@ body {
 .client-coin:hover {
   position: relative;
   z-index: 2;
-  transform: scale(1.65);
+  transform: scale(1.55);
   box-shadow: 0 16px 34px rgba(18, 52, 29, 0.16);
 }
 
 @media (min-width: 768px) {
   .client-coin {
-    height: 4.25rem;
-    width: 4.25rem;
+    height: 5.5rem;
+    width: 5.5rem;
   }
 
   .client-coin:hover {
-    transform: scale(2.15);
+    transform: scale(1.45);
   }
 }
 

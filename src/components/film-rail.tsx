@@ -26,9 +26,6 @@ export function FilmRail() {
       <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-20">
         <p className="eyebrow">Pictures and film</p>
         <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-5xl">Press play. The room moves.</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed">
-          The same four shelves as the work page: marketing, branding, events, and concerts. Reference film, until a day can carry a name.
-        </p>
       </div>
       <div className="flex gap-4 overflow-x-auto px-5 pb-16 md:px-12 md:pb-24" style={{ scrollSnapType: "x mandatory" }}>
         {clips.map((item, index) => (

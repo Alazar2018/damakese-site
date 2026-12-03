@@ -45,15 +45,15 @@ export function HomeView() {
       })),
     ...workPieces.map((piece) => ({ ...piece, alt: "" })),
   ];
-  const shown = (lane === "All" ? shelf : shelf.filter((piece) => piece.lane === lane)).slice(0, 6);
+  const shown = (lane === "All" ? shelf : shelf.filter((piece) => piece.lane === lane)).slice(0, 3);
 
   return (
     <>
       <SiteHeader />
-      <main id="content" className="min-h-screen overflow-hidden bg-sand">
+      <main id="content" className="min-h-screen overflow-hidden bg-ivory">
         <HomeHero />
 
-        <SpaceMarquee slides={rooms} topClass="text-sand" groundClass="bg-sand" bottomClass="text-green" />
+        <SpaceMarquee slides={rooms} topClass="text-green" groundClass="bg-white" bottomClass="text-green" />
 
         <section className="on-green bg-green text-ivory">
           <div className="mx-auto max-w-[90rem] px-5 py-12 md:px-12 md:py-28">
@@ -77,42 +77,39 @@ export function HomeView() {
             <img
               src={frames.hall}
               alt="An event floor, lit and empty, before the doors open."
-              className="h-64 w-full rounded-[1.5rem] object-cover md:h-[26rem]"
+              className="h-64 w-full object-cover md:h-[26rem]"
             />
           </div>
           <dl className="mx-auto grid max-w-[90rem] gap-4 px-5 pb-16 md:grid-cols-3 md:px-12 md:pb-24">
-            <div className="rounded-[1.25rem] bg-lime px-6 py-8 text-green">
-              <dt className="display text-5xl md:text-7xl">
+            <div className="bg-green px-6 py-8 text-ivory">
+              <dt className="display text-5xl text-lime md:text-7xl">
                 <CountUp to={9} />
               </dt>
-              <dd className="mt-3 max-w-xs text-base md:text-lg">years of industry experience across the team.</dd>
+              <dd className="mt-3 max-w-xs text-base text-ivory/85 md:text-lg">years of industry experience across the team.</dd>
             </div>
-            <div className="rounded-[1.25rem] bg-green px-6 py-8 text-ivory">
-              <dt className="display text-5xl text-lime md:text-7xl">4</dt>
-              <dd className="mt-3 max-w-xs text-base text-ivory/80 md:text-lg">ways the work shows up.</dd>
+            <div className="bg-sand px-6 py-8 text-green">
+              <dt className="display text-5xl md:text-7xl">4</dt>
+              <dd className="mt-3 max-w-xs text-base md:text-lg">ways the work shows up.</dd>
             </div>
-            <div className="rounded-[1.25rem] bg-white px-6 py-8 text-green shadow-[0_12px_30px_rgba(18,52,29,0.06)]">
+            <div className="bg-sand px-6 py-8 text-green">
               <dt className="display text-4xl md:text-6xl">Addis</dt>
               <dd className="mt-3 max-w-xs text-base md:text-lg">Ababa is home. The programme can travel when the brief does.</dd>
             </div>
           </dl>
         </section>
 
-        <section className="bg-lime text-green">
+        <section className="bg-white text-green">
           <div className="mx-auto grid max-w-[90rem] items-start gap-8 px-5 py-14 md:px-12 md:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.85fr)] lg:gap-16">
             <div>
               <Reveal>
                 <p className="eyebrow">What we do</p>
                 <h2 className="display mt-4 max-w-xl text-3xl text-green md:text-6xl">Each brief starts with a question.</h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-green/80 md:mt-6 md:text-lg">
-                  A brand finding its voice. A campaign that gives people a reason to take part. A stage ready for the first cue.
-                </p>
               </Reveal>
-              <ul className="mt-8 border-t border-green/20">
+              <ul className="mt-8 border-t border-green/15">
                 {disciplines.map((item, index) => {
                   const open = index === practice;
                   return (
-                    <li key={item.id} className="border-b border-green/20" onMouseEnter={() => setPractice(index)}>
+                    <li key={item.id} className="border-b border-green/15" onMouseEnter={() => setPractice(index)}>
                       <button
                         type="button"
                         aria-expanded={open}
@@ -120,16 +117,19 @@ export function HomeView() {
                         onFocus={() => setPractice(index)}
                         className="flex w-full cursor-pointer items-baseline gap-4 py-4 text-left md:py-5"
                       >
+                        <span className="flex w-8 shrink-0 items-center gap-2">
+                          <span className={`inline-block h-2 w-2 ${open ? "bg-lime" : "bg-transparent"}`} />
+                        </span>
                         <span className="ui w-8 shrink-0 text-xs font-semibold tracking-[0.14em] text-green">{item.index}</span>
-                        <span className={`display text-xl leading-tight transition-colors duration-200 md:text-3xl ${open ? "text-green" : "text-green/40"}`}>
+                        <span className={`display text-xl leading-tight transition-colors duration-200 md:text-3xl ${open ? "text-green" : "text-forest"}`}>
                           {item.title}
                         </span>
                       </button>
                       <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                         <div className="overflow-hidden" inert={!open} aria-hidden={!open}>
                           <div className="pb-5 pl-12">
-                            <p className="max-w-md text-base leading-relaxed text-green/80 lg:sr-only">{item.line}</p>
-                            <img src={item.image} alt="" className="mt-3 h-36 w-full rounded-2xl object-cover lg:hidden" />
+                            <p className="max-w-md text-base leading-relaxed lg:sr-only">{item.line}</p>
+                            <img src={item.image} alt="" className="mt-3 h-36 w-full object-cover lg:hidden" />
                             <Link href={`/practice#${item.id}`} tabIndex={open ? 0 : -1} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green">
                               See the practice
                               <ArrowUpRight size={15} />
@@ -143,8 +143,8 @@ export function HomeView() {
               </ul>
             </div>
             <Link href={`/practice#${current.id}`} className="group sticky top-28 hidden lg:block">
-              <div className="overflow-hidden rounded-[1.5rem] bg-white p-2 shadow-[0_18px_40px_rgba(18,52,29,0.12)]">
-                <img key={current.id} src={current.image} alt={current.imageAlt} className="photo-zoom aspect-[4/5] w-full rounded-[1.15rem] object-cover" />
+              <div className="overflow-hidden bg-green">
+                <img key={current.id} src={current.image} alt={current.imageAlt} className="photo-zoom aspect-[4/5] w-full object-cover" />
               </div>
               <p className="mt-5 max-w-sm text-2xl leading-snug text-green">{current.line}</p>
               <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green">
@@ -174,7 +174,7 @@ export function HomeView() {
                     aria-selected={selected}
                     onClick={() => setLane(item)}
                     className={`ui min-h-11 cursor-pointer rounded-full px-5 text-sm font-medium ${
-                      selected ? "bg-lime text-green" : "border border-green/15 bg-white/80 text-green"
+                      selected ? "bg-green text-ivory" : "border border-green/15 bg-sand text-green"
                     }`}
                   >
                     {item}
@@ -182,20 +182,16 @@ export function HomeView() {
                 );
               })}
             </div>
-            <p className="mt-6 max-w-2xl text-lg">
-              Marketing, branding, events, and concerts. A client’s name replaces the title when that day is public.
-            </p>
             <div className="mt-10 grid items-start gap-8 md:grid-cols-3">
               {shown.map((piece) => (
-                <Link key={piece.id} href="/work" className="group block rounded-[1.4rem] bg-ivory p-3">
-                  <div className="overflow-hidden rounded-[1.05rem] bg-green">
+                <Link key={piece.id} href="/work" className="group block bg-sand p-3">
+                  <div className="overflow-hidden bg-green">
                     <img src={piece.image} alt={piece.alt} className="photo-zoom aspect-[16/10] max-h-52 w-full object-cover" />
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-4 px-2 pb-2">
                     <div>
                       <p className="ui text-xs font-medium tracking-[0.14em] text-forest uppercase">{piece.badge}</p>
                       <h3 className="mt-2 text-2xl text-green italic">{piece.title}</h3>
-                      <p className="mt-2 leading-relaxed text-ink/80">{piece.line}</p>
                     </div>
                     <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-green/15 text-green transition duration-200 group-hover:-translate-y-0.5 group-hover:border-lime group-hover:bg-lime">
                       <ArrowUpRight size={16} />
@@ -210,31 +206,28 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="bg-stone">
-          <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-24">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="eyebrow">Clients</p>
-                <h2 className="display mt-4 max-w-3xl text-3xl text-green md:text-6xl">The company we keep.</h2>
-              </div>
-              <Link href="/clients" className="ui font-semibold text-green underline decoration-lime decoration-2 underline-offset-4">
-                All clients
-              </Link>
+        <section className="bg-stone text-green">
+          <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 pt-14 md:px-12 md:pt-20">
+            <div>
+              <p className="eyebrow">Clients</p>
+              <h2 className="display mt-4 max-w-3xl text-3xl text-green md:text-6xl">The company we keep.</h2>
             </div>
-            <ClientMarks />
+            <Link href="/clients" className="btn bg-lime text-green hover:bg-green hover:text-ivory">
+              All clients
+            </Link>
           </div>
+          <ClientMarks />
         </section>
 
         <section className="on-green bg-green text-ivory">
           <div className="mx-auto max-w-[90rem] px-5 py-12 md:px-12 md:py-28">
             <p className="eyebrow">The next brief</p>
             <h2 className="display mt-4 max-w-3xl text-3xl leading-[1.05] md:text-6xl md:leading-[1.02]">Tell us the date, and what that day has to achieve.</h2>
-            <p className="mt-6 max-w-xl text-lg text-ivory/80">Every brief starts with what the work has to achieve.</p>
             <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-ivory">
               Contact us
               <ArrowRight size={16} />
             </Link>
-            <StudioMail className="mt-6 block break-all text-lg text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime" />
+            <StudioMail className="mt-6 block break-all text-lg text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" />
             <div className="mt-5">
               <SocialLinks />
             </div>

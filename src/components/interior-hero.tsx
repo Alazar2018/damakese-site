@@ -20,8 +20,8 @@ export function InteriorHero({
       <Link href="/" className={variant === "still" ? "text-ivory hover:text-lime" : "text-forest hover:text-green"}>
         Home
       </Link>
-      <span aria-hidden className="mx-3 inline-block h-1.5 w-1.5 rotate-45 bg-lime" />
-      <span className={variant === "still" ? "text-lime" : "text-green"}>{crumb}</span>
+      <span aria-hidden className={`mx-3 inline-block h-1.5 w-1.5 ${variant === "still" ? "bg-ivory" : "bg-lime"}`} />
+      <span className={variant === "still" ? "text-ivory" : "text-green"}>{crumb}</span>
     </p>
   );
 
@@ -33,16 +33,15 @@ export function InteriorHero({
           aria-hidden
           className="absolute inset-0"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(8,14,10,0.45) 0%, rgba(8,14,10,0.08) 30%, rgba(8,14,10,0.55) 100%), linear-gradient(90deg, rgba(8,14,10,0.62) 0%, rgba(8,14,10,0.18) 55%, rgba(8,14,10,0.08) 100%)",
+            background: "linear-gradient(0deg, rgba(18,52,29,0.85) 0%, rgba(18,52,29,0.4) 28%, transparent 45%)",
           }}
         />
         <div className="relative mx-auto flex min-h-[52vh] max-w-[90rem] flex-col justify-end px-5 pt-24 pb-10 md:min-h-[70vh] md:px-12 md:pt-36 md:pb-20">
           {crumbRow}
-          <h1 className="mt-4 max-w-[12ch] font-[family-name:var(--font-montserrat)] text-[clamp(2.35rem,8vw,7rem)] leading-[0.92] font-extrabold tracking-[-0.04em] md:mt-5">
+          <h1 className="mt-4 max-w-[12ch] font-[family-name:var(--font-montserrat)] text-[clamp(2.35rem,8vw,7rem)] leading-[0.92] font-semibold tracking-[-0.012em] text-ivory md:mt-5">
             {title}
           </h1>
-          <p className="mt-3 max-w-md text-base text-lime md:mt-5 md:text-lg">{line}</p>
+          <p className="mt-3 max-w-md text-base text-ivory md:mt-5 md:text-lg">{line}</p>
         </div>
       </header>
     );
@@ -61,7 +60,7 @@ export function InteriorHero({
               Let&apos;s talk
             </Link>
           </div>
-          <img src={image} alt={imageAlt ?? ""} className="h-52 w-full rounded-[1.15rem] object-cover sm:h-72 md:h-[28rem] md:rounded-[1.35rem]" />
+          <img src={image} alt={imageAlt ?? ""} className="h-52 w-full object-cover sm:h-72 md:h-[28rem]" />
         </div>
       </header>
     );

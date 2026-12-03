@@ -33,14 +33,14 @@ export function ClientsWall() {
               </span>
               <span className="relative mt-3 block">years of industry experience across the team.</span>
             </p>
-            <p className="bento-tile bg-lime px-8 py-10 text-green dot-field-ink md:col-span-3">
+            <p className="bento-tile bg-sand px-8 py-10 text-green md:col-span-3">
               <span className="display relative block text-5xl md:text-6xl">
                 <CountUp to={4} />
               </span>
               <span className="relative mt-3 block">ways the work shows up.</span>
             </p>
-            <p className="bento-tile on-green bg-[#0c2416] px-8 py-10 text-ivory dot-field md:col-span-4">
-              <span className="display relative block text-5xl text-lime">Addis</span>
+            <p className="bento-tile bg-stone px-8 py-10 text-green md:col-span-4">
+              <span className="display relative block text-5xl">Addis</span>
               <span className="relative mt-3 block">Ababa is home. The programme can travel when the brief does.</span>
             </p>
           </div>

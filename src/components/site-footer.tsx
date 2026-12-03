@@ -35,7 +35,6 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
   return (
     <footer ref={root} className="bg-green text-ivory">
       <div className={`footer-stage on-green relative overflow-hidden bg-green text-ivory ${shown ? "is-in" : ""}`}>
-        <div className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-lime/20 blur-3xl" />
         <div className="relative mx-auto max-w-[90rem] px-6 py-14 md:px-12 md:py-20">
           {line ? (
             <p className="display max-w-3xl text-3xl leading-[1.05] md:text-6xl md:leading-[1.02]">
@@ -62,7 +61,7 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
                 {book.map((item) => (
                   <li key={item.href}>
                     <Link className="ui group inline-flex min-h-11 items-center gap-2 text-sm transition-transform duration-200 hover:translate-x-1" href={item.href}>
-                      <span className="h-1.5 w-1.5 rotate-45 bg-lime transition group-hover:scale-150" />
+                      <span className="h-1.5 w-1.5 bg-ivory" />
                       {item.label}
                     </Link>
                   </li>
@@ -72,7 +71,7 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
             <div className="md:col-span-3">
               <p className="eyebrow">Where</p>
               <p className="mt-4 text-[1.05rem]">Addis Ababa, Ethiopia</p>
-              <StudioMail className="mt-3 block break-all text-[1.05rem] text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime" />
+              <StudioMail className="mt-3 block break-all text-[1.05rem] text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" />
               <p className="mt-2 text-[1.05rem] text-ivory/80">Nine years of industry experience across the team.</p>
               <div className="mt-6">
                 <SocialLinks />
@@ -84,7 +83,7 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
             </div>
           </div>
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
-            <p className="ui text-xs tracking-[0.14em] text-lime uppercase">Volume One · 2026 · Damakese</p>
+            <p className="ui text-xs tracking-[0.14em] text-ivory/70 uppercase">Volume One · 2026 · Damakese</p>
             <div className="flex items-center gap-6">
               <a className="ui text-xs tracking-[0.14em] text-ivory/70 uppercase hover:text-lime" href="#content">
                 Back to top

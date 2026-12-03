@@ -25,8 +25,7 @@ export const practices: {
     kind: "Conference",
     title: "Conferences",
     line: "Three halls, four days, one crew.",
-    detail:
-      "Company meetings, association congresses, and multi-hall programmes in Addis Ababa. The stage is built and tested the day before, so nothing is being finished while the guests arrive. Run sheet, rooms, and the name spelled right on the badge.",
+    detail: "The stage is built and tested the day before the guests arrive.",
     includes: ["Programme and room plan", "Stage, sound, and screens", "Registration and badges", "A crew that stays for the turnover"],
     image: frames.conference,
     imageAlt: "A speaker at a lectern, with the room listening.",
@@ -36,8 +35,7 @@ export const practices: {
     kind: "State occasion",
     title: "State occasions",
     line: "The room is right at six.",
-    detail:
-      "Protocol days for ministries, embassies, and institutions. Arrival, seating, speech order, and a room that is finished before the first car is at the gate. We know the loading doors, the traffic, and who actually delivers.",
+    detail: "A room finished before the first car is at the gate.",
     includes: ["Protocol and running order", "Seating and arrival", "Permits and venue liaison", "A quiet crew at the door"],
     image: frames.state,
     imageAlt: "A banquet room set with white linen and glassware.",
@@ -47,8 +45,7 @@ export const practices: {
     kind: "Concert",
     title: "Concerts",
     line: "Doors at six. We are ready at four.",
-    detail:
-      "Concerts, cultural programmes, and live shows, indoors or on a large stage. Sound, light, doors, and the hour the schedule breaks. Artist coordination sits with the same crew as the room.",
+    detail: "Sound, light, and doors, with the artist and the room on one plan.",
     includes: ["Stage, sound, and light", "Doors and crowd flow", "Artist and rider coordination", "The crew through the last truck"],
     image: frames.concert,
     imageAlt: "Stage lights over a concert audience.",
@@ -58,8 +55,7 @@ export const practices: {
     kind: "Exhibition",
     title: "Exhibitions and trade fairs",
     line: "A route through the hall, and a floor that holds.",
-    detail:
-      "Trade fairs and exhibitions with one route through the hall. Exhibitors, speakers, power, signage, and a floor that holds. Produced from the first concept to the last truck.",
+    detail: "One route through the hall, from the first concept to the last truck.",
     includes: ["Floor plan and build-up", "Exhibitor services", "Signage and power", "Public hours, then strike"],
     image: frames.exhibition,
     imageAlt: "A wide conference stage with a large screen.",
@@ -69,8 +65,7 @@ export const practices: {
     kind: "Launch",
     title: "Launches and activations",
     line: "One idea. The room is built around it.",
-    detail:
-      "Product launches, brand activations, and the night a campaign has to be seen. Every brief gets thinking of its own. We do not recycle a concept because it is easier to produce.",
+    detail: "Every brief gets thinking of its own.",
     includes: ["Concept before suppliers", "The room built around one idea", "Guest list and promotion", "The photograph the brand needs"],
     image: frames.launch,
     imageAlt: "A presenter opening a launch in a seated room.",
@@ -85,45 +80,41 @@ export const manifesto = [
 ] as const;
 
 export const aboutCopy = {
-  opening:
-    "By the time the doors open, the experience has already begun. Someone saw the announcement, made plans to come and arrived with an idea of what to expect. We think about that whole journey, from the first thing people see to what they remember afterwards.",
-  who: "We are Damakese Marketing & Events, a full-service marketing, events and entertainment company based in Addis Ababa. We plan and produce concerts, exhibitions, trade fairs, and corporate and institutional events. We also develop campaigns, build visual identities and create brand activations that help businesses reach the people they want to speak to.",
-  years:
-    "Damakese is a new company built on more than nine years of team experience. Before coming together under this name, we contributed to some of Ethiopia’s biggest concerts, exhibitions and trade fairs. We bring that experience into each new brief, from shaping an idea people will remember to working through the details that make it possible.",
-  close: "We now bring that experience together under the Damakese name.",
+  opening: "By the time the doors open, the experience has already begun.",
+  who: "Damakese Marketing & Events plans campaigns, identities, and produced days from Addis Ababa.",
+  years: "A new company, built on more than nine years of team experience.",
+  close: "The work now answers to one name.",
 };
 
-export const mission =
-  "To help brands and organisations communicate clearly and bring people together through creative marketing, events and entertainment. We make the process straightforward for our clients by understanding what they want to achieve, keeping decisions clear and taking responsibility for the quality of the work we deliver.";
+export const mission = "Help brands communicate clearly, and bring people together.";
 
-export const vision =
-  "To become one of Ethiopia’s leading marketing, events and entertainment companies, known for original thinking and dependable work. Over the next three years, we aim to take on more large-scale projects in Ethiopia, build partnerships across East Africa and beyond, and work with international brands looking to connect with audiences in Ethiopia and across the region.";
+export const vision = "Known for original thinking and dependable work.";
 
 export const values: { index: string; title: string; body: string }[] = [
   {
     index: "01",
     title: "Keep our word.",
-    body: "We honour the commitments we make and speak up early when something affects the plan.",
+    body: "A date we confirm is a date we keep. Scope is never quietly reduced in the hope that nobody notices.",
   },
   {
     index: "02",
-    title: "Give every brief its own thinking.",
-    body: "We take time to understand the audience, the setting and what makes the project worth doing.",
+    title: "Plan for the break.",
+    body: "Every plan carries a second plan for the part most likely to fail. “It should be fine” is not a contingency.",
   },
   {
     index: "03",
-    title: "Care about the details.",
-    body: "A clear message, a correctly spelled name and a cue that lands on time all shape how people experience the work.",
+    title: "Sweat the detail.",
+    body: "The chair line, the cable run, the name spelled right on the badge. We do not sign off a room we would not photograph.",
   },
   {
     index: "04",
-    title: "Prepare for change.",
-    body: "We think ahead about what could shift and agree on who makes the call when it does.",
+    title: "Bring an idea.",
+    body: "Every brief gets thinking of its own. We do not recycle a concept because it is easier to produce.",
   },
   {
     index: "05",
-    title: "Stay accountable.",
-    body: "We stay close to the work through delivery and handover. Our clients should know who’s responsible and where things stand.",
+    title: "Stay in the room.",
+    body: "We work to be asked back, not to close one invoice. A small event is never a small client.",
   },
 ];
 
@@ -141,7 +132,7 @@ export const disciplines: {
     id: "marketing",
     title: "Marketing and brand activations",
     line: "Give people a reason to stop.",
-    body: "We develop campaigns, product launches and promotional experiences that give people a reason to pay attention, take part or try something new. We start with what the audience needs to understand or do, then shape the message and how people encounter it, whether through a digital campaign or an experience they can take part in.",
+    body: "Campaigns and launches that give people a reason to stop.",
     image: "/img/adedotun-adegborioye--xW1mO33bWw-unsplash.jpg",
     imageAlt: "A crowd facing a lit stage, with screens on either side.",
   },
@@ -150,7 +141,7 @@ export const disciplines: {
     id: "branding",
     title: "Branding and creative communication",
     line: "An identity that holds together.",
-    body: "We develop visual identities, campaign concepts and event branding, from new identities to refreshing how an existing brand looks and communicates. The direction carries through packaging, signage, digital content, printed materials, campaign launches and live experiences. Each piece has a job to do within the wider identity.",
+    body: "An identity that still holds from the sign to the stage.",
     image: "/addis/table.jpg",
     imageAlt: "A woven basket of roasted barley, edged in green.",
   },
@@ -159,7 +150,7 @@ export const disciplines: {
     id: "events",
     title: "Event management and production",
     line: "Before the doors open.",
-    body: "We plan and manage events from concept to completion. Depending on the brief, that can include venue planning, schedules, supplier coordination, stage and technical setup, rehearsals and on-site management. The client, crew and suppliers work from the same plan, so everyone knows what needs to happen and when.",
+    body: "One plan for the client, the crew, and the suppliers.",
     image: "/img/arindam-mahanta-z1Mr51q7tRg-unsplash.jpg",
     imageAlt: "A band on stage under blue and green light, with the crowd in front.",
   },
@@ -168,7 +159,7 @@ export const disciplines: {
     id: "concerts",
     title: "Concerts and live entertainment",
     line: "The moment the crowd takes over.",
-    body: "We work with promoters, artists and production teams to bring live shows to the stage. The work can cover technical coordination, rehearsals, backstage activity, show cues and audience movement, from the moment people enter the venue to the final performance.",
+    body: "The room is ready before the crowd takes over.",
     image: "/img/bemnet-mesfin-XqrA7pnJqYA-unsplash.jpg",
     imageAlt: "A performer reaching into the crowd from a blue-lit stage.",
   },
@@ -185,28 +176,23 @@ export const howWeWork = [
 export const faqs: { question: string; answer: string }[] = [
   {
     question: "What events does Damakese produce?",
-    answer:
-      "Damakese Marketing & Events is a full-service marketing, events and entertainment company in Addis Ababa. We develop campaigns and brand activations, build visual identities, and produce concerts, exhibitions, trade fairs, and corporate and institutional events. Travel is part of the quote when the programme leaves the city.",
+    answer: "Campaigns, identities, concerts, exhibitions, trade fairs, and institutional days.",
   },
   {
     question: "What is included?",
-    answer:
-      "Concept, the production plan, the suppliers, and a crew on the day. When the brief asks for it, we also handle invitation, promotion, and how the room is branded. You can hire the full day, or ask us in earlier, while the idea is still being written.",
+    answer: "The concept, the plan, the suppliers, and a crew on the day.",
   },
   {
     question: "How far ahead should we book?",
-    answer:
-      "A large conference or concert wants two to six months, so the hall, the artists, and the permits are real. A smaller room can move faster when the date is free. Write anyway. A date we confirm is a date we keep.",
+    answer: "A large day wants two to six months. A smaller room can move faster.",
   },
   {
     question: "How much does it cost?",
-    answer:
-      "The quote follows the brief: the city, the size of the room, the technical rider, and whether we are producing the day or shaping the idea. Two days are never the same price. Send the date and what it has to achieve, and we answer with a number you can hold us to.",
+    answer: "The quote follows the date, the room, and what the day has to achieve.",
   },
   {
     question: "Do you work only in Addis Ababa?",
-    answer:
-      "Addis Ababa is home. We produce days in other Ethiopian cities, and further, when the programme travels. The crew, the freight, and the local room are planned before the quote is sent.",
+    answer: "Addis Ababa is home. The programme can travel when the brief does.",
   },
 ];
 
@@ -384,7 +370,7 @@ export const stories: {
     date: "9 November 2026",
     title: "A new company. Nine years in the work.",
     lede: "Damakese is a new name for a team that has already spent years inside Ethiopia’s biggest rooms.",
-    body: "Before the company had this name, the people in it were already in the halls: concerts, exhibitions, and trade fairs. Damakese Marketing & Events brings that experience into one house in Addis Ababa. The work is the same kind of day. The difference is that the thinking, the plan, and the crew now answer to one name.",
+    body: "The thinking, the plan, and the crew now answer to one name.",
     image: frames.hall,
     imageAlt: "A hall set for an audience, before the doors open.",
   },
@@ -393,7 +379,7 @@ export const stories: {
     date: "20 October 2026",
     title: "Four ways the work shows up.",
     lede: "A campaign, an identity, a produced day, or a live show. The brief decides which one leads.",
-    body: "Some briefs need people to stop and take part. Some need a visual identity that still holds when it moves from a poster to a stage. Some are the day itself: the venue, the suppliers, the rehearsal, the doors. And some are the moment the crowd takes over. We keep those four close, so a launch does not lose the brand, and a concert does not lose the plan.",
+    body: "A launch keeps the brand. A concert keeps the plan.",
     image: frames.launch,
     imageAlt: "A presenter opening a seated launch.",
   },
@@ -402,7 +388,7 @@ export const stories: {
     date: "8 September 2026",
     title: "Before the doors open.",
     lede: "By the time people arrive, the experience has already started.",
-    body: "Someone saw the announcement, made a plan to come, and arrived with an idea of what to expect. We write the day from that first sight through to what they remember afterwards. The stage is tested the day before. The name on the badge is the name the guest uses. If something has to change, the person who makes the call is already agreed.",
+    body: "The stage is tested the day before.",
     image: frames.conference,
     imageAlt: "A speaker and a listening room.",
   },
@@ -411,7 +397,7 @@ export const stories: {
     date: "12 August 2026",
     title: "The moment the crowd takes over.",
     lede: "Live shows are a plan, until the room decides they are a night.",
-    body: "We work with promoters, artists, and production teams on the technical coordination, the rehearsals, the backstage, the cues, and how people move from the door to the last song. The crowd is the point. Our job is to have the room ready before that moment arrives, and to stay until the work is actually done.",
+    body: "The room is ready before that moment arrives.",
     image: frames.concert,
     imageAlt: "Stage lights over a concert audience.",
   },
