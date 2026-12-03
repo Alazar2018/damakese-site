@@ -3,8 +3,6 @@ import { InteriorHero } from "@/components/interior-hero";
 import { PracticeView } from "@/components/practice-view";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { frames } from "@/lib/photos";
-
 export const metadata: Metadata = {
   title: "Event services in Ethiopia",
   description:
@@ -21,8 +19,7 @@ export default function PracticePage() {
           crumb="Services"
           title="services"
           line="Give every brief its own thinking."
-          image={frames.stage}
-          imageAlt="Stage lights over a live room."
+          variant="plain"
         />
         <PracticeView />
       </main>

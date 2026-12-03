@@ -38,12 +38,12 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
         <div className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-lime/20 blur-3xl" />
         <div className="relative mx-auto max-w-[90rem] px-6 py-14 md:px-12 md:py-20">
           {line ? (
-            <p className="display max-w-3xl text-4xl leading-[1.02] md:text-6xl">
+            <p className="display max-w-3xl text-3xl leading-[1.05] md:text-6xl md:leading-[1.02]">
               Designing the moment.
               <span className="mt-2 block text-lime">Delivering the day.</span>
             </p>
           ) : (
-            <p className="display max-w-3xl text-4xl leading-[1.02] md:text-6xl">
+            <p className="display max-w-3xl text-3xl leading-[1.05] md:text-6xl md:leading-[1.02]">
               The book stays open.
               <span className="mt-2 block text-lime">Addis Ababa.</span>
             </p>
@@ -85,9 +85,14 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
           </div>
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
             <p className="ui text-xs tracking-[0.14em] text-lime uppercase">Volume One · 2026 · Damakese</p>
-            <Link className="ui text-xs tracking-[0.14em] text-ivory/70 uppercase hover:text-lime" href="/admin/login">
-              Studio desk
-            </Link>
+            <div className="flex items-center gap-6">
+              <a className="ui text-xs tracking-[0.14em] text-ivory/70 uppercase hover:text-lime" href="#content">
+                Back to top
+              </a>
+              <Link className="ui text-xs tracking-[0.14em] text-ivory/70 uppercase hover:text-lime" href="/admin/login">
+                Studio desk
+              </Link>
+            </div>
           </div>
         </div>
       </div>

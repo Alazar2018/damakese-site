@@ -3,8 +3,6 @@ import { InteriorHero } from "@/components/interior-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { stories } from "@/lib/content";
-import { frames } from "@/lib/photos";
-
 export const metadata: Metadata = {
   title: "Newsroom",
   description: "Notes from Damakese Marketing & Events: the company, the four kinds of work, and the day before the doors open.",
@@ -22,8 +20,7 @@ export default function NewsroomPage() {
           crumb="Newsroom"
           title="newsroom"
           line="Notes from the studio. The work, as we are doing it."
-          image={frames.conference}
-          imageAlt="A conference room set for a briefing."
+          variant="plain"
         />
 
         <article className="group bg-sand">
@@ -32,7 +29,7 @@ export default function NewsroomPage() {
             <img src={lead.image} alt={lead.imageAlt} className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
           </div>
           <div>
-            <p className="display text-6xl leading-none text-lime">01</p>
+            <p className="display text-4xl leading-none text-lime md:text-6xl">01</p>
             <p className="ui mt-4 text-sm text-forest">{lead.date}</p>
             <h2 className="display mt-3 text-4xl text-green md:text-5xl">{lead.title}</h2>
             <span className="rule mt-5" />

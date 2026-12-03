@@ -34,12 +34,12 @@ export default async function CareerRolePage({ params }: { params: Promise<Param
     <>
       <SiteHeader />
       <main id="content" className="bg-ivory">
-        <header className="on-green relative overflow-hidden bg-green text-ivory">
-          <div className="weave pointer-events-none absolute inset-0 opacity-70" aria-hidden />
-          <div className="relative mx-auto max-w-[90rem] px-5 pt-32 pb-12 md:px-12 md:pt-40">
+        <header className="bg-white text-green">
+          <div className="mx-auto max-w-[90rem] px-5 pt-32 pb-12 md:px-12 md:pt-40">
             <p className="eyebrow">{role.desk}</p>
-            <h1 className="display mt-4 max-w-4xl text-4xl md:text-6xl">{role.title}</h1>
-            <p className="mt-4 text-ivory/80">{role.type}</p>
+            <h1 className="display mt-4 max-w-4xl text-4xl md:text-7xl">{role.title}</h1>
+            <span className="rule mt-6" />
+            <p className="mt-4 text-lg">{role.type}</p>
           </div>
         </header>
         <article className="mx-auto grid max-w-[90rem] gap-12 px-5 py-16 md:px-12 md:py-20 lg:grid-cols-12">

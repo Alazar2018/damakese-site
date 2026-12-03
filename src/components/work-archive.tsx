@@ -57,7 +57,7 @@ export function WorkArchive() {
       <div className="mx-auto max-w-[90rem] px-5 pt-12 pb-8 md:px-12 md:pt-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="display text-4xl text-green uppercase md:text-6xl">Some of our work</h2>
+            <h2 className="display text-3xl text-green uppercase md:text-6xl">Some of our work</h2>
             <span className="rule mt-5" />
             <p className="mt-4 text-lg">Nine years of rooms.</p>
           </div>

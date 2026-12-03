@@ -1,7 +1,4 @@
 import Link from "next/link";
-import { RoomMarks } from "@/components/brand-marks";
-import { LogoMark } from "@/components/logo";
-import { frames } from "@/lib/photos";
 
 export function InteriorHero({
   crumb,
@@ -9,55 +6,74 @@ export function InteriorHero({
   line,
   image,
   imageAlt,
+  variant = "plain",
 }: {
   crumb: string;
   title: string;
   line: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  variant?: "plain" | "split" | "still";
 }) {
-  const second = image === frames.hall ? frames.stage : frames.hall;
+  const crumbRow = (
+    <p className={`ui text-[13px] font-semibold tracking-[0.16em] uppercase ${variant === "still" ? "text-ivory/80" : "text-forest"}`}>
+      <Link href="/" className={variant === "still" ? "text-ivory hover:text-lime" : "text-forest hover:text-green"}>
+        Home
+      </Link>
+      <span aria-hidden className="mx-3 inline-block h-1.5 w-1.5 rotate-45 bg-lime" />
+      <span className={variant === "still" ? "text-lime" : "text-green"}>{crumb}</span>
+    </p>
+  );
 
-  return (
-    <header className="relative isolate overflow-hidden bg-sand text-green">
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40 blur-3xl">
-        <img src={image} alt="" className="h-full w-full object-cover object-top" />
-      </div>
-      <div className="relative z-10 mx-auto grid max-w-[90rem] items-center gap-10 px-5 pt-32 pb-16 md:grid-cols-2 md:px-12 md:pt-36 md:pb-20">
-        <div className="flex flex-col items-start">
-          <p className="ui text-[13px] font-semibold tracking-[0.14em] uppercase">
-            <Link href="/" className="text-forest">
-              Home
-            </Link>
-            <span aria-hidden className="mx-3 inline-block h-1.5 w-1.5 rotate-45 bg-lime shadow-[0_0_12px_rgba(156,202,59,0.85)]" />
-            <span className="text-green">{crumb}</span>
-          </p>
-          <h1 className="mt-5 max-w-[10ch] font-[family-name:var(--font-source)] text-[clamp(3.4rem,6.5vw,5.6rem)] leading-[0.92] font-normal tracking-[-0.03em] text-green">
+  if (variant === "still" && image) {
+    return (
+      <header className="on-green relative isolate min-h-[52vh] overflow-hidden bg-green text-ivory md:min-h-[70vh]">
+        <img src={image} alt={imageAlt ?? ""} className="absolute inset-0 h-full w-full object-cover" />
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(8,14,10,0.45) 0%, rgba(8,14,10,0.08) 30%, rgba(8,14,10,0.55) 100%), linear-gradient(90deg, rgba(8,14,10,0.62) 0%, rgba(8,14,10,0.18) 55%, rgba(8,14,10,0.08) 100%)",
+          }}
+        />
+        <div className="relative mx-auto flex min-h-[52vh] max-w-[90rem] flex-col justify-end px-5 pt-24 pb-10 md:min-h-[70vh] md:px-12 md:pt-36 md:pb-20">
+          {crumbRow}
+          <h1 className="mt-4 max-w-[12ch] font-[family-name:var(--font-montserrat)] text-[clamp(2.35rem,8vw,7rem)] leading-[0.92] font-extrabold tracking-[-0.04em] md:mt-5">
             {title}
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-green/80">{line}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/inquire" className="btn bg-lime text-green hover:bg-ivory">
+          <p className="mt-3 max-w-md text-base text-lime md:mt-5 md:text-lg">{line}</p>
+        </div>
+      </header>
+    );
+  }
+
+  if (variant === "split" && image) {
+    return (
+      <header className="bg-white text-green">
+        <div className="mx-auto grid max-w-[90rem] items-center gap-8 px-5 pt-24 pb-12 md:grid-cols-2 md:gap-10 md:px-12 md:pt-40 md:pb-20">
+          <div>
+            {crumbRow}
+            <h1 className="display mt-4 max-w-[10ch] text-5xl md:mt-5 md:text-8xl">{title}</h1>
+            <span className="rule mt-5 md:mt-6" />
+            <p className="mt-4 max-w-md text-base leading-relaxed md:mt-6 md:text-lg">{line}</p>
+            <Link href="/inquire" className="btn btn-solid mt-6 md:mt-8">
               Let&apos;s talk
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
-            <Link href="/work" className="ui font-semibold text-green underline decoration-lime decoration-2 underline-offset-4">
-              See the work
             </Link>
           </div>
-          <RoomMarks />
+          <img src={image} alt={imageAlt ?? ""} className="h-52 w-full rounded-[1.15rem] object-cover sm:h-72 md:h-[28rem] md:rounded-[1.35rem]" />
         </div>
-        <div className="relative mx-auto h-[30rem] w-full max-w-xl sm:h-[34rem]">
-          <img
-            src={second}
-            alt=""
-            className="absolute top-10 left-0 z-10 h-52 w-40 rounded-[1.25rem] object-cover shadow-[0_22px_44px_rgba(18,52,29,0.18)] ring-8 ring-sand sm:h-64 sm:w-48"
-          />
-          <img src={image} alt={imageAlt} className="absolute top-0 right-0 h-[24rem] w-[78%] rounded-[1.35rem] object-cover sm:h-[28rem]" />
-          <LogoMark className="pointer-events-none absolute right-3 bottom-2 z-20 h-16 w-16 text-lime sm:h-20 sm:w-20" />
-        </div>
+      </header>
+    );
+  }
+
+  return (
+    <header className="bg-white text-green">
+      <div className="mx-auto max-w-[90rem] px-5 pt-24 pb-8 md:px-12 md:pt-40 md:pb-14">
+        {crumbRow}
+        <h1 className="display mt-4 max-w-[12ch] text-5xl md:mt-5 md:text-8xl">{title}</h1>
+        <span className="rule mt-5 md:mt-6" />
+        <p className="mt-4 max-w-xl text-base leading-relaxed md:mt-6 md:text-lg">{line}</p>
       </div>
     </header>
   );

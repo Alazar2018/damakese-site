@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BrandMark, roomMarks } from "@/components/brand-marks";
 import { FilmRail } from "@/components/film-rail";
 import { PracticeStack } from "@/components/practice-stack";
 import { disciplines, howWeWork, practices } from "@/lib/content";
@@ -37,10 +36,7 @@ export function PracticeView() {
                   className={`aspect-[4/3] h-full w-full object-cover transition duration-700 group-hover:scale-[1.03] ${index % 2 ? "md:order-2" : ""}`}
                 />
                 <div className="flex flex-col justify-center px-6 py-10 md:px-12">
-                  <div className="flex items-center gap-3">
-                    <BrandMark d={roomMarks[index % roomMarks.length]} delay={index * 120} />
-                    <p className="ui text-xs font-medium tracking-[0.16em] text-forest uppercase">{item.index}</p>
-                  </div>
+                  <p className="ui text-sm font-semibold tracking-[0.16em] text-lime">{item.index}</p>
                   <h3 className="display mt-3 text-3xl text-green transition-transform duration-200 group-hover:translate-x-2">{item.title}</h3>
                   <p className="mt-3 text-xl text-green">{item.line}</p>
                   <span className="rule mt-5" />
@@ -57,7 +53,7 @@ export function PracticeView() {
       <header className="on-green bg-green text-ivory">
         <div className="mx-auto max-w-[90rem] px-5 pt-16 pb-12 md:px-12 md:pt-20">
           <p className="eyebrow fade-up">Practice</p>
-          <h2 className="display mt-4 max-w-4xl text-4xl sm:text-5xl md:text-7xl">
+          <h2 className="display mt-4 max-w-4xl text-3xl sm:text-5xl md:text-7xl">
             <span className="block overflow-hidden">
               <span className="line-rise">What do we want</span>
             </span>
@@ -84,7 +80,7 @@ export function PracticeView() {
                 onClick={() => choose(index)}
                 style={{ ["--step" as string]: index }}
                 className={`practice-step bento-tile cursor-pointer px-5 py-6 text-left lg:mb-[calc(var(--step)*0.7rem)] ${
-                  selected ? "bg-lime text-green" : "bg-[#0c2416] text-ivory weave hover:bg-[#163526]"
+                  selected ? "bg-lime text-green" : "bg-[#0c2416] text-ivory hover:bg-[#163526]"
                 }`}
               >
                 <span className={`ui block text-xs font-medium tracking-[0.16em] uppercase ${selected ? "text-forest" : "text-lime"}`}>{item.index}</span>
@@ -98,9 +94,8 @@ export function PracticeView() {
 
       <PracticeStack open={open} onOpen={setOpen} />
 
-      <section className="on-green relative overflow-hidden bg-green text-ivory">
-        <div className="weave pointer-events-none absolute inset-0 opacity-50" aria-hidden />
-        <div className="relative mx-auto grid max-w-[90rem] gap-12 px-5 py-20 md:grid-cols-12 md:px-12 md:py-24">
+      <section className="on-green bg-green text-ivory">
+        <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-20 md:grid-cols-12 md:px-12 md:py-24">
           <div className="md:col-span-5">
             <p className="eyebrow">End to end</p>
             <h2 className="display mt-4 text-4xl">The day, in the order it is made.</h2>

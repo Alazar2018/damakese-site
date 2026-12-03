@@ -25,6 +25,7 @@ export default function AboutPage() {
           crumb="About"
           title="about"
           line="Rooted in experience. Driven by creativity."
+          variant="split"
           image={frames.about}
           imageAlt="A hall set for an event, before the guests arrive."
         />
@@ -51,21 +52,18 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="on-green relative bg-green text-ivory">
-          <div className="weave pointer-events-none absolute inset-0 opacity-70" aria-hidden />
-          <div className="relative mx-auto grid max-w-[90rem] items-start gap-6 px-5 py-16 md:grid-cols-12 md:px-12 md:py-24">
-            <div className="md:col-span-7 md:pr-8">
+        <section className="bg-white">
+          <div className="mx-auto grid max-w-[90rem] gap-4 px-5 py-16 md:grid-cols-2 md:px-12 md:py-24">
+            <article className="rounded-[1.25rem] bg-sand p-8 md:p-12">
               <p className="eyebrow">Our mission</p>
-              <h2 className="display mt-4 text-4xl md:text-6xl">Communicate clearly. Bring people together.</h2>
-              <span className="rule mt-6" />
-              <p className="mt-6 max-w-[var(--measure)] text-lg leading-relaxed text-ivory/85">{mission}</p>
-            </div>
-            <div className="bento-tile relative overflow-hidden bg-[#0c2416] p-8 dot-field md:col-span-5 md:mt-16">
+              <h2 className="display mt-4 text-4xl text-green md:text-5xl">Communicate clearly. Bring people together.</h2>
+              <p className="mt-6 max-w-[var(--measure)] text-lg leading-relaxed">{mission}</p>
+            </article>
+            <article className="rounded-[1.25rem] bg-green p-8 text-ivory md:p-12">
               <p className="eyebrow">Our vision</p>
-              <h2 className="display mt-4 text-4xl text-lime">Original thinking. Dependable work.</h2>
-              <span className="rule mt-6" />
+              <h2 className="display mt-4 text-4xl text-lime md:text-5xl">Original thinking. Dependable work.</h2>
               <p className="mt-6 text-lg leading-relaxed text-ivory/85">{vision}</p>
-            </div>
+            </article>
           </div>
         </section>
 

@@ -125,7 +125,7 @@ export function PictureReel({
         tabIndex={0}
         aria-roledescription="carousel"
         aria-label="Pictures"
-        className="on-green relative isolate min-h-[100dvh] overflow-hidden bg-green text-ivory"
+        className="on-green relative isolate min-h-[78dvh] overflow-hidden bg-green text-ivory md:min-h-[100dvh]"
       >
         {slides.map((slide, item) => (
           <img
@@ -146,17 +146,17 @@ export function PictureReel({
               "linear-gradient(180deg, rgba(8,14,10,0.5) 0%, rgba(8,14,10,0.05) 24%, transparent 42%, rgba(8,14,10,0.62) 100%), linear-gradient(90deg, rgba(8,14,10,0.58) 0%, rgba(8,14,10,0.22) 42%, rgba(8,14,10,0.08) 72%)",
           }}
         />
-        <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[90rem] flex-col justify-end px-5 pt-32 pb-28 md:px-12 md:pb-32">
-          <p className="ui text-[12px] font-semibold tracking-[0.28em] text-ivory/90 uppercase">Marketing · Events · Entertainment</p>
-          <h1 key={current.accent} className="mt-6 max-w-[14ch] font-[family-name:var(--font-montserrat)] text-[clamp(3.4rem,8vw,7.2rem)] leading-[0.88] font-extrabold tracking-[-0.045em] text-ivory">
+        <div className="relative z-10 mx-auto flex min-h-[78dvh] max-w-[90rem] flex-col justify-end px-5 pt-24 pb-24 md:min-h-[100dvh] md:px-12 md:pt-32 md:pb-32">
+          <p className="ui text-[11px] font-semibold tracking-[0.22em] text-ivory/90 uppercase md:text-[12px] md:tracking-[0.28em]">Marketing · Events · Entertainment</p>
+          <h1 key={current.accent} className="mt-4 max-w-[14ch] font-[family-name:var(--font-montserrat)] text-[clamp(2.05rem,7vw,7.2rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-ivory md:mt-6">
             we are
             <span className="mt-1 block text-lime">{current.accent}</span>
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-ivory/85 md:text-lg">{current.lede}</p>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-ivory/85 md:mt-6 md:text-lg">{current.lede}</p>
+          {current.credit ? (
+            <p className="mt-3 max-w-md text-[10px] leading-snug tracking-wide text-ivory/70 md:absolute md:right-12 md:bottom-28 md:mt-0 md:max-w-[16rem] md:text-right">{current.credit}</p>
+          ) : null}
         </div>
-        {current.credit ? (
-          <p className="absolute right-5 bottom-24 z-20 max-w-[16rem] text-right text-[10px] leading-snug tracking-wide text-ivory/70 md:right-12">{current.credit}</p>
-        ) : null}
         <div
           className="absolute inset-x-0 bottom-0 z-20"
           onMouseEnter={() => setPaused(true)}
@@ -166,12 +166,12 @@ export function PictureReel({
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
           }}
         >
-          <div className="mx-auto flex max-w-[90rem] items-center gap-6 px-5 py-6 md:px-12 md:py-8">
+          <div className="mx-auto flex max-w-[90rem] items-center gap-3 px-5 py-5 md:gap-6 md:px-12 md:py-8">
             <p className="ui shrink-0 text-sm font-semibold tracking-[0.12em] text-ivory">
               {String(index + 1).padStart(2, "0")}
               <span className="text-ivory/45"> / {String(count).padStart(2, "0")}</span>
             </p>
-            <div className="flex flex-1 items-center justify-center gap-2" role="tablist" aria-label="Hero pictures">
+            <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 md:gap-2" role="tablist" aria-label="Hero pictures">
               {slides.map((slide, item) => (
                 <button
                   key={slide.accent}
@@ -180,18 +180,18 @@ export function PictureReel({
                   aria-selected={item === index}
                   aria-label={`Show picture ${item + 1}: we are ${slide.accent}`}
                   onClick={() => go(item)}
-                  className={`h-[3px] cursor-pointer rounded-full transition-all ${item === index ? "w-12 bg-lime" : "w-8 bg-ivory/35"}`}
+                  className={`h-[3px] cursor-pointer rounded-full transition-all ${item === index ? "w-7 bg-lime md:w-12" : "w-4 bg-ivory/35 md:w-8"}`}
                 />
               ))}
             </div>
             <div className="flex shrink-0 gap-2">
-              <button type="button" aria-pressed={held} aria-label={held ? "Play pictures" : "Pause pictures"} onClick={() => setHeld((value) => !value)} className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green">
+              <button type="button" aria-pressed={held} aria-label={held ? "Play pictures" : "Pause pictures"} onClick={() => setHeld((value) => !value)} className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green md:h-12 md:w-12">
                 {held ? <Play size={16} weight="fill" /> : <Pause size={16} weight="fill" />}
               </button>
-              <button type="button" aria-label="Previous picture" onClick={() => go(index - 1)} className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green">
+              <button type="button" aria-label="Previous picture" onClick={() => go(index - 1)} className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green md:h-12 md:w-12">
                 <CaretLeft size={18} />
               </button>
-              <button type="button" aria-label="Next picture" onClick={() => go(index + 1)} className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green">
+              <button type="button" aria-label="Next picture" onClick={() => go(index + 1)} className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ivory/45 text-ivory hover:border-lime hover:bg-lime hover:text-green md:h-12 md:w-12">
                 <CaretRight size={18} />
               </button>
             </div>

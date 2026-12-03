@@ -166,7 +166,7 @@ export function SpaceMarquee({
                 type="button"
                 data-index={real}
                 onClick={() => show(real)}
-                className="group h-64 w-44 shrink-0 cursor-pointer overflow-hidden rounded-2xl sm:h-80 sm:w-60"
+                className="group h-44 w-28 shrink-0 cursor-pointer overflow-hidden rounded-xl sm:h-80 sm:w-60 sm:rounded-2xl"
               >
                 <img src={slide.src} alt={index < slides.length ? slide.alt : ""} className="pointer-events-none h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" draggable={false} />
                 <span className="sr-only">Open {slide.label}</span>

@@ -92,9 +92,9 @@ export function SiteHeader() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 text-ivory transition-[background-color,box-shadow] duration-300 ${pathname === "/" && !scrolled && !open ? "bg-transparent" : "bg-green"} ${scrolled ? "shadow-[0_16px_40px_rgba(8,22,14,0.35)]" : ""}`}>
-      <div className="mx-auto flex h-24 max-w-[90rem] items-center justify-between gap-8 px-5 md:px-12">
+      <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-8 px-5 md:h-24 md:px-12">
         <Link href="/" className="block shrink-0" aria-label="Damakese, home">
-          <Logo ink="#F6F7F3" className="h-14 w-auto md:h-16" />
+          <Logo ink="#F6F7F3" className="h-10 w-auto md:h-16" />
         </Link>
         <nav
           ref={track}
@@ -201,7 +201,7 @@ export function SiteHeader() {
       {open ? (
         <nav
           id="mobile-nav"
-          className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-forest bg-green px-5 py-6 text-ivory lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-forest bg-green px-5 py-6 text-ivory lg:hidden md:max-h-[calc(100dvh-6rem)]"
           aria-label="Mobile"
         >
           <ul className="flex flex-col">

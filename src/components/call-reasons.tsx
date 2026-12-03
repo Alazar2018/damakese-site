@@ -13,9 +13,8 @@ export function CallReasons() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="on-green relative bg-green text-ivory">
-      <div className="weave pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-      <div className="relative mx-auto grid max-w-[90rem] gap-12 px-5 py-20 md:grid-cols-12 md:px-12 md:py-24">
+    <section className="on-green bg-green text-ivory">
+      <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-20 md:grid-cols-12 md:px-12 md:py-24">
         <div className="md:col-span-5">
           <p className="eyebrow">Why the call comes</p>
           <h2 className="display mt-4 text-4xl md:text-5xl">The work we take responsibility for.</h2>

@@ -862,6 +862,60 @@ body {
 }
 
 
+.client-reel {
+  overflow: hidden;
+  padding-block: 3.25rem;
+}
+
+.client-reel-track {
+  animation: client-reel 46s linear infinite;
+}
+
+.client-reel:hover .client-reel-track {
+  animation-play-state: paused;
+}
+
+.client-coin {
+  display: flex;
+  height: 3.25rem;
+  width: 3.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--green) 14%, transparent);
+  background: #fff;
+  padding: 0.55rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.client-coin:hover {
+  position: relative;
+  z-index: 2;
+  transform: scale(1.65);
+  box-shadow: 0 16px 34px rgba(18, 52, 29, 0.16);
+}
+
+@media (min-width: 768px) {
+  .client-coin {
+    height: 4.25rem;
+    width: 4.25rem;
+  }
+
+  .client-coin:hover {
+    transform: scale(2.15);
+  }
+}
+
+@keyframes client-reel {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -884,6 +938,10 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .client-reel-track {
+    animation: none;
   }
 
   .sheen::after,
