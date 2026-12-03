@@ -3,6 +3,7 @@
 import { ArrowRight } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
+import { BrandMark, valueMarks } from "@/components/brand-marks";
 import { CountUp } from "@/components/count-up";
 import { HomeHero } from "@/components/home-hero";
 import { LogoMark } from "@/components/logo";
@@ -24,14 +25,6 @@ import {
 } from "@/lib/content";
 import { frames } from "@/lib/photos";
 import { useDesk } from "@/lib/store";
-
-const valueMarks = [
-  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 12.2l2.2 2.3 4.8-5",
-  "M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c.6.7 1 1.5 1 2.2h4c0-.7.4-1.5 1-2.2A6 6 0 0 0 12 3z",
-  "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
-  "M4 12a8 8 0 0 1 13.4-5.9M20 4v5h-5M20 12a8 8 0 0 1-13.4 5.9M4 20v-5h5",
-  "M8 4h8a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2zM9 11l2 2 4-4",
-];
 
 const briefMarks = [
   "M6 7h12v12H6zM6 11h12M10 7V5M14 7V5",
@@ -174,24 +167,17 @@ export function HomeView() {
               <p className="eyebrow">Our values</p>
               <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-5xl">How the work is kept.</h2>
             </Reveal>
-            <ol className="relative mt-14 grid gap-8 md:grid-cols-5">
-              <span className="pointer-events-none absolute top-5 right-8 left-8 hidden h-px bg-green/15 md:block" aria-hidden />
-              <span className="pointer-events-none absolute top-5 left-8 hidden h-px w-[78%] bg-lime md:block" aria-hidden />
+            <ul className="mt-12 grid list-none gap-6 md:grid-cols-2">
               {values.map((value, index) => (
-                <li key={value.index} className="relative">
-                  <p className="relative z-10 inline-flex h-10 min-w-10 items-center justify-center rounded-full bg-white px-2 text-sm font-semibold text-green ring-1 ring-lime">{value.index}</p>
-                  <article className="bento-tile mt-5 h-full bg-white p-5 text-green dot-field">
-                    <span className="icon-avatar icon-avatar-lime relative" style={{ animationDelay: `${index * 160}ms` }} aria-hidden>
-                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                        <path className="icon-draw" style={{ animationDelay: `${index * 160}ms` }} d={valueMarks[index]} />
-                      </svg>
-                    </span>
-                    <h3 className="display relative mt-4 text-xl text-green">{value.title}</h3>
-                    <p className="relative mt-3 text-sm leading-relaxed">{value.body}</p>
+                <li key={value.index} className="fade-up h-full" style={{ animationDelay: `${index * 80}ms` }}>
+                  <article className="flex h-full flex-col gap-3 rounded-[1.15rem] bg-white p-6 text-green shadow-[0_8px_24px_rgba(18,52,29,0.06)]">
+                    <BrandMark d={valueMarks[index]} delay={index * 120} />
+                    <h3 className="display text-2xl text-green">{value.title}</h3>
+                    <p className="max-w-[var(--measure)] text-base leading-relaxed">{value.body}</p>
                   </article>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 

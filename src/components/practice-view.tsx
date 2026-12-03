@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { BrandMark, roomMarks } from "@/components/brand-marks";
 import { FilmRail } from "@/components/film-rail";
 import { PracticeStack } from "@/components/practice-stack";
 import { disciplines, howWeWork, practices } from "@/lib/content";
@@ -36,7 +37,10 @@ export function PracticeView() {
                   className={`aspect-[4/3] h-full w-full object-cover transition duration-700 group-hover:scale-[1.03] ${index % 2 ? "md:order-2" : ""}`}
                 />
                 <div className="flex flex-col justify-center px-6 py-10 md:px-12">
-                  <p className="ui text-xs font-medium tracking-[0.16em] text-forest uppercase">{item.index}</p>
+                  <div className="flex items-center gap-3">
+                    <BrandMark d={roomMarks[index % roomMarks.length]} delay={index * 120} />
+                    <p className="ui text-xs font-medium tracking-[0.16em] text-forest uppercase">{item.index}</p>
+                  </div>
                   <h3 className="display mt-3 text-3xl text-green transition-transform duration-200 group-hover:translate-x-2">{item.title}</h3>
                   <p className="mt-3 text-xl text-green">{item.line}</p>
                   <span className="rule mt-5" />

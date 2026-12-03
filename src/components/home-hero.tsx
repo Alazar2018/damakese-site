@@ -1,7 +1,9 @@
 "use client";
 
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LogoMark } from "@/components/logo";
 
 export type ReelSlide = {
   image: string;
@@ -112,10 +114,84 @@ export function PictureReel({
   }, [go, index]);
 
   useEffect(() => {
-    if (poster || reduce || paused) return;
+    if (reduce || paused) return;
     const id = window.setInterval(() => go(index + 1), 5600);
     return () => window.clearInterval(id);
   }, [go, index, paused, poster, reduce]);
+
+  const next = slides[(index + 1) % count];
+
+  if (poster) {
+    return (
+      <header
+        ref={root}
+        tabIndex={0}
+        aria-roledescription="carousel"
+        aria-label="Pictures"
+        className="relative isolate overflow-hidden bg-sand text-green"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocusCapture={() => setPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+        }}
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-[46%] opacity-50 blur-3xl">
+          <img src={current.image} alt="" className="h-full w-full object-cover" />
+        </div>
+        <div className="relative z-10 mx-auto grid max-w-[90rem] items-center gap-10 px-5 pt-32 pb-16 md:grid-cols-2 md:px-12 md:pt-36 md:pb-20">
+          <div>
+            <p className="ui text-[13px] font-semibold tracking-[0.22em] text-forest uppercase">{eyebrow}</p>
+            <h1 key={current.accent} className="mt-5 max-w-[12ch] font-[family-name:var(--font-source)] text-[clamp(3.2rem,6vw,5.4rem)] leading-[0.92] font-normal tracking-[-0.03em] text-green">
+              {current.title}
+              <span className="mt-1 block">{current.accent}</span>
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-green/80">{current.lede}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/inquire" className="btn bg-lime text-green hover:bg-ivory">
+                Let&apos;s talk
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+              <Link href="/work" className="ui font-semibold text-green underline decoration-lime decoration-2 underline-offset-4">
+                See the work
+              </Link>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2" role="tablist" aria-label="Hero pictures">
+                {slides.map((slide, item) => (
+                  <button
+                    key={slide.accent}
+                    type="button"
+                    role="tab"
+                    aria-selected={item === index}
+                    aria-label={`Show picture ${item + 1}: ${slide.title} ${slide.accent}`}
+                    onClick={() => go(item)}
+                    className={`cursor-pointer rounded-full transition-all ${item === index ? "h-2.5 w-8 bg-lime" : "h-2.5 w-2.5 bg-green/25"}`}
+                  />
+                ))}
+              </div>
+              <button type="button" aria-label="Previous picture" onClick={() => go(index - 1)} className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-green/20 text-green hover:bg-lime">
+                <CaretLeft size={18} />
+              </button>
+              <button type="button" aria-label="Next picture" onClick={() => go(index + 1)} className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-green/20 text-green hover:bg-lime">
+                <CaretRight size={18} />
+              </button>
+            </div>
+          </div>
+          <div>
+            <div className="relative mx-auto h-[28rem] w-full max-w-xl sm:h-[32rem]">
+              <img src={next.image} alt="" className="absolute top-8 left-0 z-10 h-48 w-36 rounded-[1.25rem] object-cover shadow-[0_22px_44px_rgba(18,52,29,0.18)] ring-8 ring-sand sm:h-60 sm:w-44" />
+              <img key={current.image} src={current.image} alt="" className={`absolute top-0 right-0 h-[22rem] w-[78%] rounded-[1.35rem] object-cover sm:h-[26rem] ${current.focus ?? "object-[center_40%]"}`} />
+              <LogoMark className="pointer-events-none absolute top-4 right-4 z-20 h-14 w-14 text-lime sm:h-16 sm:w-16" />
+            </div>
+            {current.credit ? <p className="mt-3 text-right text-[11px] tracking-wide text-forest">{current.credit}</p> : null}
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   const height = tall ? "min-h-[100dvh]" : "min-h-[72dvh]";
 
@@ -263,7 +339,7 @@ export function PictureReel({
               type="button"
               aria-label="Previous picture"
               onClick={() => go(index - 1)}
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/40 text-ivory hover:bg-lime hover:text-green"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-lime/70 text-lime hover:bg-lime hover:text-green"
             >
               <CaretLeft size={18} />
             </button>
@@ -271,7 +347,7 @@ export function PictureReel({
               type="button"
               aria-label="Next picture"
               onClick={() => go(index + 1)}
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/40 text-ivory hover:bg-lime hover:text-green"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-lime/70 text-lime hover:bg-lime hover:text-green"
             >
               <CaretRight size={18} />
             </button>

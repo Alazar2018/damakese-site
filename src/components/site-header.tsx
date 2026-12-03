@@ -135,7 +135,7 @@ export function SiteHeader() {
               className="ui inline-flex cursor-pointer items-center gap-1.5 py-3 text-lg font-semibold tracking-tight hover:text-lime"
             >
               Services
-              <CaretDown size={16} className={`transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
+              <CaretDown size={16} className={`text-lime transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
             </button>
             {servicesOpen ? (
               <div className="absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 pt-3">
@@ -187,7 +187,7 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-lime lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
