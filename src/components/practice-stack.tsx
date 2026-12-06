@@ -36,7 +36,7 @@ export function PracticeStack({
                   className="lean-card group block w-full cursor-pointer text-left"
                   style={{ ["--lean" as string]: selected ? "0deg" : index % 2 === 0 ? "-2.5deg" : "2.5deg" }}
                 >
-                  <span className="block overflow-hidden rounded-[1.15rem] bg-green">
+                  <span className={`frame h-full ${["frame-soft", "frame-arch", "frame-square", "frame-cinema", "frame-soft"][index % 5]}`}>
                     <img src={item.image} alt="" className="photo-zoom aspect-[4/5] w-full object-cover" />
                   </span>
                   <span className="mt-4 block min-h-11">
@@ -49,9 +49,11 @@ export function PracticeStack({
             );
           })}
         </ul>
-        <article key={current.kind} className="fade-up mt-16 grid overflow-hidden rounded-[1.35rem] bg-ivory md:mt-24 md:grid-cols-2">
-          <img src={current.image} alt={current.imageAlt} className="aspect-[4/3] h-full w-full object-cover" />
-          <div className="flex flex-col justify-center px-8 py-12 md:px-14 md:py-16">
+        <article key={current.kind} className="fade-up mt-16 grid items-center gap-10 md:mt-24 md:grid-cols-2 md:gap-16">
+          <span className="frame frame-cinema">
+            <img src={current.image} alt={current.imageAlt} className="aspect-[16/10] w-full object-cover" />
+          </span>
+          <div className="flex flex-col justify-center">
             <p className="eyebrow">{current.index}</p>
             <h3 className="display mt-3 text-4xl text-green">{current.title}</h3>
             <span className="rule mt-5" />

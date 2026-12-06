@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CaretDown, List, X } from "@phosphor-icons/react";
+import { ArrowRight, CaretDown, List, X } from "@phosphor-icons/react";
 import { Logo } from "@/components/logo";
 import { SocialLinks, StudioMail } from "@/components/social-links";
 import { disciplines } from "@/lib/content";
@@ -183,8 +183,12 @@ export function SiteHeader() {
               My dashboard
             </Link>
           ) : null}
-          <Link href="/inquire" className="btn hidden bg-lime text-green hover:bg-ivory sm:inline-flex">
+          <Link
+            href="/inquire"
+            className="group hidden h-12 items-center gap-2 rounded-full bg-lime px-5 text-sm font-semibold text-white transition duration-200 hover:bg-green hover:ring-2 hover:ring-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime sm:inline-flex"
+          >
             Let&apos;s talk
+            <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
           <button
             type="button"
@@ -237,8 +241,12 @@ export function SiteHeader() {
               </li>
             ) : null}
           </ul>
-          <Link href="/inquire" className="btn mt-6 w-full bg-lime text-green hover:bg-ivory">
+          <Link
+            href="/inquire"
+            className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-lime px-5 text-sm font-semibold text-white transition duration-200 hover:bg-green hover:ring-2 hover:ring-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+          >
             Let&apos;s talk
+            <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
           <StudioMail className="mt-5 block break-all text-sm text-lime underline decoration-lime/40 underline-offset-4" />
           <div className="mt-4">

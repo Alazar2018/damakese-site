@@ -34,13 +34,15 @@ export default function AboutPage() {
               <p className="eyebrow">Our story</p>
               <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-5xl">A new company. Nine years in the work.</h2>
             </Reveal>
-            <article className="mt-16 grid overflow-hidden rounded-[1.35rem] bg-ivory md:mt-24 md:grid-cols-2">
-              <img
-                src={frames.hall}
-                alt="An event floor, lit and empty, before the doors open."
-                className="aspect-[4/3] h-full w-full object-cover object-[center_40%]"
-              />
-              <div className="flex flex-col justify-center gap-5 px-8 py-12 md:px-14 md:py-16">
+            <article className="mt-16 grid items-center gap-10 md:mt-24 md:grid-cols-2 md:gap-16">
+              <span className="frame frame-soft">
+                <img
+                  src={frames.hall}
+                  alt="An event floor, lit and empty, before the doors open."
+                  className="aspect-[3/4] w-full object-cover object-[center_40%] sm:aspect-[4/5]"
+                />
+              </span>
+              <div className="flex flex-col justify-center gap-5">
                 <p className="text-xl leading-relaxed text-green">{aboutCopy.years}</p>
                 <span className="rule" />
                 <p className="text-lg">{aboutCopy.who}</p>

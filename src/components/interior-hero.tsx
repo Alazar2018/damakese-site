@@ -60,7 +60,9 @@ export function InteriorHero({
               Let&apos;s talk
             </Link>
           </div>
-          <img src={image} alt={imageAlt ?? ""} className="h-52 w-full object-cover sm:h-72 md:h-[28rem]" />
+          <span className="frame frame-arch">
+            <img src={image} alt={imageAlt ?? ""} className="aspect-[3/4] w-full object-cover sm:aspect-[4/5]" />
+          </span>
         </div>
       </header>
     );

@@ -25,9 +25,9 @@ export default function NewsroomPage() {
 
         <article className="group bg-sand">
           <div className="mx-auto grid max-w-[90rem] items-center gap-8 px-5 py-16 md:px-12 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-[1.35rem]">
+          <span className="frame frame-cinema">
             <img src={lead.image} alt={lead.imageAlt} className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
-          </div>
+          </span>
           <div>
             <p className="display text-4xl leading-none text-green md:text-6xl">01</p>
             <p className="ui mt-4 text-sm text-forest">{lead.date}</p>
@@ -44,9 +44,9 @@ export default function NewsroomPage() {
               {rest.map((story, index) => (
                 <li key={story.slug} className="group grid items-start gap-6 border-t border-stone pt-10 transition-colors duration-500 hover:border-green md:grid-cols-12">
                   <p className="display text-5xl leading-none text-green md:col-span-1">{`0${index + 2}`}</p>
-                  <div className="overflow-hidden rounded-[1.35rem] md:col-span-4">
-                    <img src={story.image} alt={story.imageAlt} className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
-                  </div>
+                  <span className="frame frame-soft md:col-span-4">
+                    <img src={story.image} alt={story.imageAlt} className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  </span>
                   <div className="md:col-span-7">
                     <p className="ui text-sm text-forest">{story.date}</p>
                     <h2 className="display mt-3 text-3xl text-green transition-transform duration-200 group-hover:translate-x-2 md:text-4xl">{story.title}</h2>

@@ -23,12 +23,12 @@ export default function ClientsPage() {
           variant="plain"
         />
         <ClientsWall />
-        <section className="on-green bg-green text-ivory">
+        <section className="bg-ivory text-green">
           <div className="mx-auto flex max-w-[90rem] flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-12 md:py-20">
             <div>
-              <h2 className="display max-w-2xl text-4xl md:text-5xl">Your brand, in the room.</h2>
+              <h2 className="display max-w-2xl text-4xl text-green md:text-5xl">Your brand, in the room.</h2>
             </div>
-            <Link href="/inquire" className="btn btn-inverse">
+            <Link href="/inquire" className="btn bg-lime text-white hover:bg-green hover:text-white">
               Let&apos;s talk
             </Link>
           </div>

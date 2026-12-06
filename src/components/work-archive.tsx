@@ -6,7 +6,7 @@ import { laneForKind, workLanes, workPieces, type WorkLane, type WorkPiece } fro
 import { frameFor } from "@/lib/photos";
 import { useDesk, type StudioEvent } from "@/lib/store";
 
-const aspects = ["aspect-[16/10]", "aspect-[4/5]", "aspect-square", "aspect-[3/4]"];
+const frames = ["frame-soft", "frame-arch", "frame-square", "frame-cinema"];
 
 function fromEvent(event: StudioEvent): WorkPiece {
   const image = event.images?.[0]?.src || event.image || frameFor(event.id, event.kind);
@@ -83,7 +83,7 @@ export function WorkArchive() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[90rem] columns-1 gap-4 px-5 pb-20 md:columns-2 md:px-12 xl:columns-3 md:pb-28">
+      <div className="mx-auto grid max-w-[90rem] grid-cols-1 items-stretch gap-6 px-5 pb-20 sm:grid-cols-2 md:px-12 xl:grid-cols-3 md:pb-28">
         {shown.length === 0 ? (
           <p className="border-t border-stone py-10 text-green">Nothing on this shelf yet.</p>
         ) : (
@@ -92,10 +92,10 @@ export function WorkArchive() {
               key={piece.id}
               type="button"
               onClick={() => setOpen(piece)}
-              className="group mb-4 block w-full cursor-pointer break-inside-avoid text-left"
+              className="group flex h-full cursor-pointer flex-col text-left"
             >
-              <span className="frame relative block overflow-hidden rounded-[1.35rem] bg-green">
-                <img src={piece.image} alt="" className={`${aspects[index % aspects.length]} w-full object-cover transition duration-700 group-hover:scale-[1.04]`} />
+              <span className={`frame relative h-72 md:h-80 ${frames[index % frames.length]}`}>
+                <img src={piece.image} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                 <span className="ui absolute top-4 left-4 rounded-full bg-lime px-3 py-1 text-xs font-semibold tracking-[0.14em] text-green uppercase">
                   {piece.badge}
                 </span>

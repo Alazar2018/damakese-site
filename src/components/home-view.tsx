@@ -57,15 +57,16 @@ export function HomeView() {
         <SpaceMarquee slides={rooms} topClass="text-green" groundClass="bg-white" bottomClass="text-green" />
 
         <section className="on-green bg-green text-ivory">
-          <div className="flex justify-center px-4 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-            <div className="grid w-fit max-w-full grid-cols-[auto_max-content] items-center gap-x-[0.95em] gap-y-[0.38em] text-[clamp(1.05rem,0.18rem+3.9vw,5rem)]">
-              <p className="eyebrow col-start-2 row-start-1">We are</p>
-              <LogoMark className="col-start-1 row-start-2 h-[4.35em] w-auto self-center text-ivory" />
-              <div className="col-start-2 row-start-2">
-                <LineCycle lines={manifesto} />
-              </div>
+          <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 pt-10 md:px-12 md:pt-14">
+            <div>
+              <p className="eyebrow">Our clients</p>
+              <h2 className="display mt-4 max-w-3xl text-3xl text-ivory md:text-6xl">The company we keep.</h2>
             </div>
+            <Link href="/clients" className="btn bg-lime text-white hover:bg-green hover:text-white">
+              All clients
+            </Link>
           </div>
+          <ClientMarks />
         </section>
 
         <section className="bg-ivory">
@@ -78,11 +79,13 @@ export function HomeView() {
                 About the company
               </Link>
             </Reveal>
-            <img
-              src={frames.hall}
-              alt="An event floor, lit and empty, before the doors open."
-              className="h-64 w-full object-cover md:h-[26rem]"
-            />
+            <span className="frame frame-arch">
+              <img
+                src={frames.hall}
+                alt="An event floor, lit and empty, before the doors open."
+                className="aspect-[3/4] w-full object-cover"
+              />
+            </span>
           </div>
           <dl className="mx-auto grid max-w-[90rem] gap-4 px-5 pb-16 md:grid-cols-3 md:px-12 md:pb-24">
             <div className="bg-green px-6 py-8 text-ivory">
@@ -100,6 +103,18 @@ export function HomeView() {
               <dd className="mt-3 max-w-xs text-base md:text-lg">Ababa is home. The programme can travel when the brief does.</dd>
             </div>
           </dl>
+        </section>
+
+        <section className="on-green bg-green text-ivory">
+          <div className="flex justify-center px-4 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+            <div className="grid w-fit max-w-full grid-cols-[auto_max-content] items-center gap-x-[0.95em] gap-y-[0.38em] text-[clamp(1.05rem,0.18rem+3.9vw,5rem)]">
+              <p className="eyebrow col-start-2 row-start-1">We are</p>
+              <LogoMark className="col-start-1 row-start-2 h-[4.35em] w-auto self-center text-ivory" />
+              <div className="col-start-2 row-start-2">
+                <LineCycle lines={manifesto} />
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className="bg-white text-green">
@@ -133,7 +148,9 @@ export function HomeView() {
                         <div className="overflow-hidden" inert={!open} aria-hidden={!open}>
                           <div className="pb-5 pl-12">
                             <p className="max-w-md text-base leading-relaxed lg:sr-only">{item.line}</p>
-                            <img src={item.image} alt="" className="mt-3 h-36 w-full object-cover lg:hidden" />
+                            <span className="frame frame-soft mt-3 block lg:hidden">
+                              <img src={item.image} alt="" className="aspect-[4/3] w-full object-cover" />
+                            </span>
                             <Link href={`/practice#${item.id}`} tabIndex={open ? 0 : -1} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green">
                               See the practice
                               <ArrowUpRight size={15} />
@@ -147,9 +164,9 @@ export function HomeView() {
               </ul>
             </div>
             <Link href={`/practice#${current.id}`} className="group sticky top-28 hidden lg:block">
-              <div className="overflow-hidden bg-green">
+              <span className="frame frame-square block">
                 <img key={current.id} src={current.image} alt={current.imageAlt} className="photo-zoom aspect-[4/5] w-full object-cover" />
-              </div>
+              </span>
               <p className="mt-5 max-w-sm text-2xl leading-snug text-green">{current.line}</p>
               <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green">
                 See the practice
@@ -186,13 +203,13 @@ export function HomeView() {
                 );
               })}
             </div>
-            <div className="mt-10 grid items-start gap-8 md:grid-cols-3">
-              {shown.map((piece) => (
-                <Link key={piece.id} href="/work" className="group block bg-sand p-3">
-                  <div className="overflow-hidden bg-green">
-                    <img src={piece.image} alt={piece.alt} className="photo-zoom aspect-[16/10] max-h-52 w-full object-cover" />
-                  </div>
-                  <div className="mt-4 flex items-start justify-between gap-4 px-2 pb-2">
+            <div className="mt-12 grid items-stretch gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {shown.map((piece, index) => (
+                <Link key={piece.id} href="/work" className="group flex h-full flex-col">
+                  <span className={`frame block h-72 md:h-80 ${["frame-soft", "frame-arch", "frame-square"][index % 3]}`}>
+                    <img src={piece.image} alt={piece.alt} className="photo-zoom h-full w-full object-cover" />
+                  </span>
+                  <div className="mt-4 flex items-start justify-between gap-4">
                     <div>
                       <p className="ui text-xs font-medium tracking-[0.14em] text-forest uppercase">{piece.badge}</p>
                       <h3 className="mt-2 text-2xl text-green italic">{piece.title}</h3>
@@ -210,25 +227,12 @@ export function HomeView() {
           </div>
         </section>
 
-        <section className="on-green bg-green text-ivory">
-          <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 pt-10 md:px-12 md:pt-14">
-            <div>
-              <p className="eyebrow">Clients</p>
-              <h2 className="display mt-4 max-w-3xl text-3xl text-ivory md:text-6xl">The company we keep.</h2>
-            </div>
-            <Link href="/clients" className="btn bg-lime text-green hover:bg-green hover:text-ivory">
-              All clients
-            </Link>
-          </div>
-          <ClientMarks />
-        </section>
-
         <section className="bg-ivory text-green">
           <div className="mx-auto grid max-w-[90rem] items-center gap-10 px-5 py-12 md:grid-cols-2 md:px-12 md:py-28">
             <div>
               <p className="eyebrow">The next brief</p>
               <h2 className="display mt-4 max-w-3xl text-3xl leading-[1.05] text-green md:text-6xl md:leading-[1.02]">Tell us the date, and what that day has to achieve.</h2>
-              <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-green hover:text-ivory">
+              <Link href="/inquire" className="btn mt-8 bg-lime text-white hover:bg-green hover:text-white">
                 Contact us
                 <ArrowRight size={16} />
               </Link>
