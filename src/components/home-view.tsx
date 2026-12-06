@@ -62,7 +62,7 @@ export function HomeView() {
               <p className="eyebrow">Our clients</p>
               <h2 className="display mt-4 max-w-3xl text-3xl text-ivory md:text-6xl">The company we keep.</h2>
             </div>
-            <Link href="/clients" className="btn bg-lime text-white hover:bg-green hover:text-white">
+            <Link href="/clients" className="btn bg-lime text-green hover:bg-green hover:text-white">
               All clients
             </Link>
           </div>
@@ -232,7 +232,7 @@ export function HomeView() {
             <div>
               <p className="eyebrow">The next brief</p>
               <h2 className="display mt-4 max-w-3xl text-3xl leading-[1.05] text-green md:text-6xl md:leading-[1.02]">Tell us the date, and what that day has to achieve.</h2>
-              <Link href="/inquire" className="btn mt-8 bg-lime text-white hover:bg-green hover:text-white">
+              <Link href="/inquire" className="btn mt-8 bg-lime text-green hover:bg-green hover:text-white">
                 Contact us
                 <ArrowRight size={16} />
               </Link>

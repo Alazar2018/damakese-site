@@ -185,7 +185,7 @@ export function SiteHeader() {
           ) : null}
           <Link
             href="/inquire"
-            className="group hidden h-12 items-center gap-2 rounded-full bg-lime px-5 text-sm font-semibold text-white transition duration-200 hover:bg-green hover:ring-2 hover:ring-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime sm:inline-flex"
+            className="group hidden h-12 items-center gap-2.5 rounded-full bg-lime px-6 text-sm font-semibold text-green transition duration-200 hover:bg-green hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime sm:inline-flex"
           >
             Let&apos;s talk
             <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -243,7 +243,7 @@ export function SiteHeader() {
           </ul>
           <Link
             href="/inquire"
-            className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-lime px-5 text-sm font-semibold text-white transition duration-200 hover:bg-green hover:ring-2 hover:ring-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+            className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-lime px-6 text-sm font-semibold text-green transition duration-200 hover:bg-green hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
           >
             Let&apos;s talk
             <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />

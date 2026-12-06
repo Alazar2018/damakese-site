@@ -32,7 +32,7 @@ export default function WorkPage() {
             <h2 className="display max-w-2xl text-4xl md:text-5xl">
               Your brief, next.
             </h2>
-            <Link href="/inquire" className="btn bg-lime text-white hover:bg-green hover:text-white">
+            <Link href="/inquire" className="btn bg-lime text-green hover:bg-green hover:text-white">
               Let&apos;s talk
             </Link>
           </div>
