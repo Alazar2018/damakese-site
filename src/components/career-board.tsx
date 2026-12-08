@@ -4,14 +4,28 @@ import Link from "next/link";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { aboutCopy, roles } from "@/lib/content";
+import { useShelf } from "@/lib/shelf";
 
 export function CareerBoard() {
+  const added = useShelf("career");
   const [query, setQuery] = useState("");
+  const board = useMemo(() => {
+    const desk = added.map((item) => ({
+      slug: item.slug || item.id,
+      desk: item.lane || "Studio",
+      title: item.title,
+      type: item.meta || "Write in",
+      line: item.line,
+      summary: item.body || item.line,
+      asks: item.body ? item.body.split("\n").map((line) => line.trim()).filter(Boolean) : [item.line].filter(Boolean),
+    }));
+    return [...desk, ...roles];
+  }, [added]);
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return roles;
-    return roles.filter((role) => `${role.title} ${role.desk} ${role.line}`.toLowerCase().includes(needle));
-  }, [query]);
+    if (!needle) return board;
+    return board.filter((role) => `${role.title} ${role.desk} ${role.line}`.toLowerCase().includes(needle));
+  }, [board, query]);
 
   return (
     <section className="bg-ivory">

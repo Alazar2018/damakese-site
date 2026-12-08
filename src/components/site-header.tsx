@@ -7,6 +7,8 @@ import { ArrowRight, CaretDown, List, X } from "@phosphor-icons/react";
 import { Logo } from "@/components/logo";
 import { SocialLinks, StudioMail } from "@/components/social-links";
 import { disciplines } from "@/lib/content";
+import { frames } from "@/lib/photos";
+import { useShelf } from "@/lib/shelf";
 import { addisTime } from "@/lib/format";
 import { useDesk } from "@/lib/store";
 
@@ -27,6 +29,17 @@ export function SiteHeader() {
   const [time, setTime] = useState("");
   const [bar, setBar] = useState({ x: 0, w: 0 });
   const track = useRef<HTMLElement>(null);
+  const addedServices = useShelf("service");
+  const services = [
+    ...disciplines,
+    ...addedServices.map((item, index) => ({
+      index: item.lane || String(disciplines.length + index + 1).padStart(2, "0"),
+      id: item.slug || item.id,
+      title: item.title,
+      line: item.line,
+      image: item.image || frames.hall,
+    })),
+  ];
   const servicesActive = pathname === "/practice";
 
   function moveBar(node: HTMLElement | null) {
@@ -141,7 +154,7 @@ export function SiteHeader() {
             {servicesOpen ? (
               <div className="absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 pt-3">
                 <ul id="services-menu" className="border border-lime/40 bg-green p-2 text-ivory shadow-[0_18px_40px_rgba(8,22,14,0.35)]">
-                  {disciplines.map((item) => (
+                  {services.map((item) => (
                     <li key={item.id}>
                       <Link href={`/practice#${item.id}`} className="block px-3 py-3 hover:bg-forest">
                         <span className="ui block text-xs tracking-[0.14em] text-lime uppercase">{item.index}</span>
@@ -217,7 +230,7 @@ export function SiteHeader() {
             <li className="border-b border-forest py-3">
               <p className="ui text-xs tracking-[0.14em] text-lime uppercase">Services</p>
               <ul className="mt-2">
-                {disciplines.map((item) => (
+                {services.map((item) => (
                   <li key={item.id}>
                     <Link href={`/practice#${item.id}`} className="flex min-h-12 items-center text-lg">
                       {item.title}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { CareerApply } from "@/components/career-apply";
+import { CareerShelfPage } from "@/components/career-shelf";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { roles } from "@/lib/content";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function CareerRolePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const role = roles.find((item) => item.slug === slug);
-  if (!role) notFound();
+  if (!role) return <CareerShelfPage slug={slug} />;
 
   return (
     <>

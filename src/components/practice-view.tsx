@@ -4,8 +4,23 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PracticeStack } from "@/components/practice-stack";
 import { disciplines, howWeWork } from "@/lib/content";
+import { frames } from "@/lib/photos";
+import { useShelf } from "@/lib/shelf";
 
 export function PracticeView() {
+  const added = useShelf("service");
+  const list = [
+    ...disciplines,
+    ...added.map((item, index) => ({
+      index: item.lane || String(disciplines.length + index + 1).padStart(2, "0"),
+      id: item.slug || item.id,
+      title: item.title,
+      line: item.line,
+      body: item.body || item.line,
+      image: item.image || frames.hall,
+      imageAlt: item.imageAlt || item.title,
+    })),
+  ];
   const [open, setOpen] = useState(0);
   const [step, setStep] = useState(0);
 
@@ -22,9 +37,9 @@ export function PracticeView() {
           <p className="eyebrow">What we do</p>
           <h2 className="display mt-4 max-w-3xl text-4xl text-green md:text-5xl">Four ways the work shows up.</h2>
           <div className="mt-12 grid gap-16 md:gap-20">
-            {disciplines.map((item, index) => (
+            {list.map((item, index) => (
               <article id={item.id} key={item.id} className="practice-step group grid scroll-mt-24 items-center gap-8 md:grid-cols-2 md:gap-14">
-                <span className={`frame ${index % 2 ? "frame-square md:order-2" : "frame-arch"}`}>
+                <span className={`block overflow-hidden rounded-[1.35rem] bg-green ${index % 2 ? "md:order-2" : ""}`}>
                   <img
                     src={item.image}
                     alt={item.imageAlt}

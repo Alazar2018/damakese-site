@@ -70,7 +70,8 @@ export function SiteFooter({ line = true }: { line?: boolean }) {
             </nav>
             <div className="md:col-span-3">
               <p className="eyebrow">Where</p>
-              <p className="mt-4 text-[1.05rem]">Addis Ababa, Ethiopia</p>
+              <p className="mt-4 text-[1.05rem]">Shger building, Nole</p>
+              <p className="mt-1 text-[1.05rem] text-ivory/80">Addis Ababa, Ethiopia</p>
               <StudioMail className="mt-3 block break-all text-[1.05rem] text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" />
               <p className="mt-2 text-[1.05rem] text-ivory/80">Nine years of industry experience across the team.</p>
               <div className="mt-6">

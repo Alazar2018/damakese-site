@@ -685,6 +685,7 @@ body {
   }
 }
 
+@layer components {
 .frame {
   display: block;
   overflow: hidden;
@@ -705,6 +706,7 @@ body {
 
 .frame-cinema {
   border-radius: 0.4rem;
+}
 }
 
 .shot {

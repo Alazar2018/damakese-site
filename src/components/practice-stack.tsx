@@ -36,7 +36,7 @@ export function PracticeStack({
                   className="lean-card group block w-full cursor-pointer text-left"
                   style={{ ["--lean" as string]: selected ? "0deg" : index % 2 === 0 ? "-2.5deg" : "2.5deg" }}
                 >
-                  <span className={`frame h-full ${["frame-soft", "frame-arch", "frame-square", "frame-cinema", "frame-soft"][index % 5]}`}>
+                  <span className="block overflow-hidden rounded-[1.35rem] bg-green">
                     <img src={item.image} alt="" className="photo-zoom aspect-[4/5] w-full object-cover" />
                   </span>
                   <span className="mt-4 block min-h-11">

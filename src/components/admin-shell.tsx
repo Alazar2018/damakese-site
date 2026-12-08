@@ -4,11 +4,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import {
+  Briefcase,
   Buildings,
   CalendarBlank,
   EnvelopeSimple,
+  Images,
   ListChecks,
+  Newspaper,
   SquaresFour,
+  Stack,
 } from "@phosphor-icons/react";
 import { Logo } from "@/components/logo";
 import { useDesk } from "@/lib/store";
@@ -17,7 +21,11 @@ const links = [
   { href: "/admin", label: "Desk", icon: SquaresFour },
   { href: "/admin/events", label: "Days", icon: CalendarBlank },
   { href: "/admin/inquiries", label: "Briefs", icon: EnvelopeSimple },
+  { href: "/admin/works", label: "Work", icon: Images },
+  { href: "/admin/careers", label: "Careers", icon: Briefcase },
   { href: "/admin/clients", label: "Clients", icon: Buildings },
+  { href: "/admin/news", label: "News", icon: Newspaper },
+  { href: "/admin/services", label: "Services", icon: Stack },
   { href: "/admin/run-sheet", label: "Run sheet", icon: ListChecks },
 ];
 

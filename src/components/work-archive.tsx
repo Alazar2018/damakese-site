@@ -3,7 +3,8 @@
 import { ArrowLeft, ArrowRight, Play, X } from "@phosphor-icons/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { laneForKind, workLanes, workPieces, type WorkLane, type WorkPiece } from "@/lib/content";
-import { frameFor } from "@/lib/photos";
+import { frameFor, frames } from "@/lib/photos";
+import { useShelf } from "@/lib/shelf";
 import { useDesk, type StudioEvent } from "@/lib/store";
 
 const aspects = ["aspect-[16/10]", "aspect-[4/5]", "aspect-square", "aspect-[3/4]"];
@@ -22,16 +23,33 @@ function fromEvent(event: StudioEvent): WorkPiece {
 
 export function WorkArchive() {
   const { events } = useDesk();
+  const added = useShelf("work");
   const [lane, setLane] = useState<WorkLane>("All");
   const [open, setOpen] = useState<WorkPiece | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
   const pieces = useMemo(() => {
+    const lanes = ["Marketing", "Branding", "Events", "Concerts"] as const;
     const named = events.filter((event) => event.visibility === "public").map(fromEvent);
-    return [...named, ...workPieces];
-  }, [events]);
+    const desk = added.map((item) => ({
+      id: item.id,
+      lane: (lanes.includes(item.lane as (typeof lanes)[number]) ? item.lane : "Events") as Exclude<WorkLane, "All">,
+      badge: item.meta || item.lane || "Work",
+      title: item.title,
+      line: item.line || item.body,
+      image: item.image || frames.hall,
+    }));
+    return [...named, ...desk, ...workPieces];
+  }, [events, added]);
 
   const shown = lane === "All" ? pieces : pieces.filter((piece) => piece.lane === lane);
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("piece");
+    if (!id) return;
+    const match = pieces.find((piece) => piece.id === id);
+    if (match) setOpen(match);
+  }, [pieces]);
 
   useEffect(() => {
     const node = dialog.current;

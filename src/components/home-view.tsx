@@ -25,13 +25,28 @@ import {
   type WorkLane,
 } from "@/lib/content";
 import { frames } from "@/lib/photos";
+import { useShelf } from "@/lib/shelf";
 import { useDesk } from "@/lib/store";
 
 export function HomeView() {
   const { events } = useDesk();
+  const addedServices = useShelf("service");
+  const addedWork = useShelf("work");
+  const serviceList = [
+    ...disciplines,
+    ...addedServices.map((item, index) => ({
+      index: item.lane || String(disciplines.length + index + 1).padStart(2, "0"),
+      id: item.slug || item.id,
+      title: item.title,
+      line: item.line,
+      body: item.body || item.line,
+      image: item.image || frames.hall,
+      imageAlt: item.imageAlt || item.title,
+    })),
+  ];
   const [lane, setLane] = useState<WorkLane>("All");
   const [practice, setPractice] = useState(0);
-  const current = disciplines[practice];
+  const current = serviceList[practice] ?? serviceList[0];
   const shelf = [
     ...events
       .filter((event) => event.visibility === "public")
@@ -44,6 +59,15 @@ export function HomeView() {
         image: event.images[0]?.src || event.image || frames.conference,
         alt: event.images[0]?.alt || event.imageAlt || event.name,
       })),
+    ...addedWork.map((item) => ({
+      id: item.id,
+      lane: (["Marketing", "Branding", "Events", "Concerts"].includes(item.lane) ? item.lane : "Events") as Exclude<WorkLane, "All">,
+      badge: item.meta || item.lane || "Work",
+      title: item.title,
+      line: item.line,
+      image: item.image || frames.hall,
+      alt: item.imageAlt,
+    })),
     ...workPieces.map((piece) => ({ ...piece, alt: "" })),
   ];
   const shown = (lane === "All" ? shelf : shelf.filter((piece) => piece.lane === lane)).slice(0, 3);
@@ -125,7 +149,7 @@ export function HomeView() {
                 <h2 className="display mt-4 max-w-xl text-3xl text-green md:text-6xl">Each brief starts with a question.</h2>
               </Reveal>
               <ul className="mt-8 border-t border-green/15">
-                {disciplines.map((item, index) => {
+                {serviceList.map((item, index) => {
                   const open = index === practice;
                   return (
                     <li key={item.id} className="border-b border-green/15" onMouseEnter={() => setPractice(index)}>
@@ -148,7 +172,7 @@ export function HomeView() {
                         <div className="overflow-hidden" inert={!open} aria-hidden={!open}>
                           <div className="pb-5 pl-12">
                             <p className="max-w-md text-base leading-relaxed lg:sr-only">{item.line}</p>
-                            <span className="frame frame-soft mt-3 block lg:hidden">
+                            <span className="mt-3 block overflow-hidden rounded-[1.35rem] bg-green lg:hidden">
                               <img src={item.image} alt="" className="aspect-[4/3] w-full object-cover" />
                             </span>
                             <Link href={`/practice#${item.id}`} tabIndex={open ? 0 : -1} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green">
@@ -164,7 +188,7 @@ export function HomeView() {
               </ul>
             </div>
             <Link href={`/practice#${current.id}`} className="group sticky top-28 hidden lg:block">
-              <span className="frame frame-square block">
+              <span className="block overflow-hidden rounded-[1.35rem] bg-green">
                 <img key={current.id} src={current.image} alt={current.imageAlt} className="photo-zoom aspect-[4/5] w-full object-cover" />
               </span>
               <p className="mt-5 max-w-sm text-2xl leading-snug text-green">{current.line}</p>
@@ -205,8 +229,8 @@ export function HomeView() {
             </div>
             <div className="mt-12 grid items-stretch gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((piece, index) => (
-                <Link key={piece.id} href="/work" className="group flex h-full flex-col">
-                  <span className={`frame block h-72 md:h-80 ${["frame-soft", "frame-arch", "frame-square"][index % 3]}`}>
+                <Link key={piece.id} href={`/work?piece=${piece.id}`} className="group flex h-full flex-col">
+                  <span className="block h-72 overflow-hidden rounded-[1.35rem] bg-green md:h-80">
                     <img src={piece.image} alt={piece.alt} className="photo-zoom h-full w-full object-cover" />
                   </span>
                   <div className="mt-4 flex items-start justify-between gap-4">
@@ -221,9 +245,11 @@ export function HomeView() {
                 </Link>
               ))}
             </div>
-            <Link href="/work" className="btn btn-solid mt-8">
-              The full shelf
-            </Link>
+            <div className="mt-12 flex justify-center">
+              <Link href="/work" className="btn btn-solid">
+                The full shelf
+              </Link>
+            </div>
           </div>
         </section>
 

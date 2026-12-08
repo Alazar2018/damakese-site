@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { InteriorHero } from "@/components/interior-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { NewsShelf } from "@/components/news-shelf";
 import { stories } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Newsroom",
@@ -41,6 +42,7 @@ export default function NewsroomPage() {
         <section className="bg-ivory">
           <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-12 md:py-20">
             <ul className="grid gap-12">
+              <NewsShelf />
               {rest.map((story, index) => (
                 <li key={story.slug} className="group grid items-start gap-6 border-t border-stone pt-10 transition-colors duration-500 hover:border-green md:grid-cols-12">
                   <p className="display text-5xl leading-none text-green md:col-span-1">{`0${index + 2}`}</p>
