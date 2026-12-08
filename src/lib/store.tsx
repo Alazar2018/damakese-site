@@ -66,6 +66,7 @@ export type Client = {
   contact: string;
   email: string;
   note: string;
+  image: string;
 };
 
 export type RunItem = {

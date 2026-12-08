@@ -2,11 +2,12 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useTourStep } from "@/components/desk-guide";
+import { preparePhoto } from "@/components/image-field";
 import { Modal } from "@/components/modal";
 import { useDesk, type Client } from "@/lib/store";
 
 function emptyClient(): Client {
-  return { id: "", organisation: "", contact: "", email: "", note: "" };
+  return { id: "", organisation: "", contact: "", email: "", note: "", image: "" };
 }
 
 export default function ClientsPage() {
@@ -131,6 +132,38 @@ export default function ClientsPage() {
               <span>Note</span>
               <textarea value={draft.note} onChange={(event) => setDraft({ ...draft, note: event.target.value })} />
             </label>
+            <div className="grid gap-3">
+              <p className="ui text-xs font-medium tracking-[0.2em] text-forest uppercase">Mark</p>
+              {draft.image ? (
+                <span className="client-tile">
+                  <img src={draft.image} alt="" className="max-h-full max-w-full object-contain" />
+                </span>
+              ) : (
+                <span className="client-tile display text-2xl text-green">{draft.organisation.slice(0, 2).toUpperCase() || "DM"}</span>
+              )}
+              <label className="btn btn-solid w-fit cursor-pointer">
+                Choose a mark
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = "";
+                    if (!file) return;
+                    void preparePhoto(file).then((photo) => {
+                      if (!photo) {
+                        setError("Use a mark under 12 MB. JPG, PNG, or WebP.");
+                        return;
+                      }
+                      setError("");
+                      setDraft({ ...draft, image: photo.src });
+                    });
+                  }}
+                />
+              </label>
+              <p className="text-sm text-forest">The mark appears on the public clients page, in the same row as the others.</p>
+            </div>
             {error ? <p className="text-wine">{error}</p> : null}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button type="submit" data-desk-target="clients-save" className="btn btn-solid">

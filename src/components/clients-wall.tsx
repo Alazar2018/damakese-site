@@ -1,17 +1,51 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { CountUp } from "@/components/count-up";
 import { clientMarks } from "@/lib/content";
 
+type PublicClient = { id: string; organisation: string; note: string; image: string };
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+
+function usePublicClients() {
+  const [rows, setRows] = useState<PublicClient[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_URL}/clients`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : { clients: [] }))
+      .then((data: { clients?: PublicClient[] }) => setRows(Array.isArray(data.clients) ? data.clients : []))
+      .catch(() => setRows([]));
+    return () => controller.abort();
+  }, []);
+  return rows;
+}
+
+function Mark({ src, name }: { src: string; name: string }) {
+  if (src) return <img src={src} alt="" className="max-h-full max-w-full object-contain" />;
+  const letters = name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0] ?? "")
+    .join("")
+    .toUpperCase();
+  return <span className="display text-2xl text-green">{letters || "DM"}</span>;
+}
+
 export function ClientMarks() {
-  const loop = [...clientMarks, ...clientMarks];
+  const added = usePublicClients();
+  const extra = added
+    .filter((client) => client.image && !clientMarks.some((mark) => mark.name === client.organisation))
+    .map((client) => ({ name: client.organisation, src: client.image }));
+  const marks = [...clientMarks, ...extra];
+  const loop = [...marks, ...marks];
 
   return (
     <div className="client-reel relative left-1/2 mt-6 w-screen -translate-x-1/2" aria-label="Clients">
       <ul className="client-reel-track flex w-max items-center gap-6">
         {loop.map((mark, index) => (
-          <li key={`${mark.src}-${index}`} className="client-coin">
-            <img src={mark.src} alt={index < clientMarks.length ? mark.name : ""} className="h-full w-full object-contain" draggable={false} />
+          <li key={`${mark.name}-${index}`} className="client-coin">
+            <img src={mark.src} alt={index < marks.length ? mark.name : ""} className="h-full w-full object-contain" draggable={false} />
           </li>
         ))}
       </ul>
@@ -20,6 +54,7 @@ export function ClientMarks() {
 }
 
 export function ClientsWall() {
+  const added = usePublicClients().filter((client) => !clientMarks.some((mark) => mark.name === client.organisation));
   return (
     <>
       <section className="bg-ivory">
@@ -54,9 +89,17 @@ export function ClientsWall() {
             {clientMarks.map((mark) => (
               <li key={mark.src} className="flex h-full flex-col items-center justify-between bg-ivory px-6 py-8 text-center text-green">
                 <span className="client-tile">
-                  <img src={mark.src} alt="" className="max-h-full max-w-full object-contain" />
+                  <Mark src={mark.src} name={mark.name} />
                 </span>
                 <span className="mt-6 flex min-h-16 items-center justify-center text-lg leading-snug">{mark.name}</span>
+              </li>
+            ))}
+            {added.map((client) => (
+              <li key={client.id} className="flex h-full flex-col items-center justify-between bg-ivory px-6 py-8 text-center text-green">
+                <span className="client-tile">
+                  <Mark src={client.image} name={client.organisation} />
+                </span>
+                <span className="mt-6 flex min-h-16 items-center justify-center text-lg leading-snug">{client.organisation}</span>
               </li>
             ))}
           </ul>

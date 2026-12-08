@@ -5,6 +5,44 @@ import type { DayPicture } from "@/lib/store";
 
 const limit = 8;
 
+export function preparePhoto(file: File): Promise<{ src: string; alt: string } | null> {
+  return new Promise((resolve) => {
+    if (!file.type.startsWith("image/")) {
+      resolve(null);
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024) {
+      resolve(null);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1400;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(null);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve({
+          src: canvas.toDataURL("image/jpeg", 0.72),
+          alt: file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),
+        });
+      };
+      img.onerror = () => resolve(null);
+      img.src = String(reader.result);
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
 export function ImageField({
   pictures,
   onChange,

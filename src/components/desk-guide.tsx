@@ -52,7 +52,7 @@ const steps: TourStep[] = [
     target: "works-form",
     title: "What a piece needs",
     form: true,
-    body: "Title is the name on the card. Shelf is Marketing, Branding, Events, or Concerts. The line sits under the title. Image address is a path such as /img/… or a full image link.",
+    body: "Title is the name on the card. Shelf is Marketing, Branding, Events, or Concerts. The line sits under the title. Choose a photograph for the card.",
   },
   {
     href: "/admin/works",
@@ -92,7 +92,7 @@ const steps: TourStep[] = [
     target: "clients-form",
     title: "What a client needs",
     form: true,
-    body: "Organisation and the person are required. Email and the note stay on the desk. This list is not the logo row on the public clients page.",
+    body: "Organisation and the person are required. Choose a mark. Save puts that client on the public clients page, in the same row as the others, and in the homepage reel.",
   },
   {
     href: "/admin/clients",
@@ -132,7 +132,7 @@ const steps: TourStep[] = [
     target: "services-form",
     title: "What a service needs",
     form: true,
-    body: "Title is the service. The line is the sentence people remember. Index can continue from 05. Image address is optional.",
+    body: "Title is the service. The line is the sentence people remember. Index can continue from 05. A photograph is optional.",
   },
   {
     href: "/admin/services",
@@ -243,16 +243,23 @@ export function DeskTour({ open, onClose, children }: { open: boolean; onClose: 
   const last = step === steps.length - 1;
   let cardStyle: { top: number; left: number } | undefined;
   if (hole && open) {
-    let left = hole.left + hole.width + 16;
-    let top = hole.top;
-    if (left > window.innerWidth - 340) {
-      left = 16;
-      top = Math.min(hole.top + hole.height + 16, window.innerHeight - 280);
+    if (hole.height > 280) {
+      cardStyle = {
+        top: Math.max(16, window.innerHeight - 292),
+        left: Math.max(16, (window.innerWidth - 352) / 2),
+      };
+    } else {
+      let left = hole.left + hole.width + 16;
+      let top = hole.top;
+      if (left > window.innerWidth - 340) {
+        left = 16;
+        top = Math.min(hole.top + hole.height + 16, window.innerHeight - 280);
+      }
+      cardStyle = {
+        top: Math.max(16, Math.min(top, window.innerHeight - 300)),
+        left: Math.max(16, Math.min(left, window.innerWidth - 340)),
+      };
     }
-    cardStyle = {
-      top: Math.max(16, Math.min(top, window.innerHeight - 300)),
-      left: Math.max(16, Math.min(left, window.innerWidth - 340)),
-    };
   }
 
   function finish() {

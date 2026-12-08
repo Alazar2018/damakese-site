@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useTourStep } from "@/components/desk-guide";
+import { preparePhoto } from "@/components/image-field";
 import { Modal } from "@/components/modal";
 import { removeShelf, saveShelf, useShelf, type ShelfItem, type ShelfKind } from "@/lib/shelf";
 
@@ -160,10 +161,35 @@ export function ShelfDesk({ kind }: { kind: ShelfKind }) {
               <span>Longer note</span>
               <textarea value={draft.body} onChange={(event) => setDraft({ ...draft, body: event.target.value })} rows={4} />
             </label>
-            <label className="field">
-              <span>Image address</span>
-              <input value={draft.image} onChange={(event) => setDraft({ ...draft, image: event.target.value })} placeholder="/img/..." />
-            </label>
+            <div className="grid gap-3">
+              <p className="ui text-xs font-medium tracking-[0.2em] text-forest uppercase">Photograph</p>
+              {draft.image ? (
+                <img src={draft.image} alt="" className="aspect-[4/5] w-full max-w-xs object-cover" />
+              ) : (
+                <div className="grid aspect-[4/5] max-w-xs place-items-center bg-white px-4 text-center text-sm text-forest">No photograph yet.</div>
+              )}
+              <label className="btn btn-solid w-fit cursor-pointer">
+                Choose a photograph
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = "";
+                    if (!file) return;
+                    void preparePhoto(file).then((photo) => {
+                      if (!photo) {
+                        setError("Use a photograph under 12 MB. JPG, PNG, or WebP.");
+                        return;
+                      }
+                      setError("");
+                      setDraft({ ...draft, image: photo.src, imageAlt: draft.imageAlt || photo.alt });
+                    });
+                  }}
+                />
+              </label>
+            </div>
             <label className="field">
               <span>Image description</span>
               <input value={draft.imageAlt} onChange={(event) => setDraft({ ...draft, imageAlt: event.target.value })} />

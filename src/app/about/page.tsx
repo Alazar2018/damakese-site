@@ -53,11 +53,11 @@ export default function AboutPage() {
 
         <section className="bg-white">
           <div className="mx-auto grid max-w-[90rem] gap-4 px-5 py-16 md:grid-cols-2 md:px-12 md:py-24">
-            <article className="rounded-[1.25rem] bg-sand p-8 md:p-12">
+            <article className="bg-ivory p-8 md:p-12">
               <p className="eyebrow">Our mission</p>
               <h2 className="display mt-4 text-4xl text-green md:text-5xl">Communicate clearly. Bring people together.</h2>
             </article>
-            <article className="rounded-[1.25rem] bg-green p-8 text-ivory md:p-12">
+            <article className="bg-green p-8 text-ivory md:p-12">
               <p className="eyebrow">Our vision</p>
               <h2 className="display mt-4 text-4xl text-ivory md:text-5xl">Original thinking. Dependable work.</h2>
             </article>
