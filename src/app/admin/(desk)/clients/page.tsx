@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { useTourStep } from "@/components/desk-guide";
 import { Modal } from "@/components/modal";
 import { useDesk, type Client } from "@/lib/store";
 
@@ -9,11 +10,18 @@ function emptyClient(): Client {
 }
 
 export default function ClientsPage() {
+  const tour = useTourStep();
   const { clients, saveClient, addClient, removeClient, role } = useDesk();
   const [draft, setDraft] = useState<Client | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (!tour || tour.href !== "/admin/clients") return;
+    if (tour.form) setDraft((current) => (current && current.id === "" ? current : emptyClient()));
+    else setDraft(null);
+  }, [tour]);
 
   function close() {
     setDraft(null);
@@ -50,6 +58,7 @@ export default function ClientsPage() {
         </div>
         <button
           type="button"
+          data-desk-target="clients-add"
           className="btn btn-solid"
           onClick={() => {
             setDraft(emptyClient());
@@ -105,7 +114,7 @@ export default function ClientsPage() {
             </div>
           </div>
         ) : draft ? (
-          <form onSubmit={onSubmit} className="grid gap-4">
+          <form data-desk-target="clients-form" onSubmit={onSubmit} className="grid gap-4">
             <label className="field">
               <span>Organisation</span>
               <input value={draft.organisation} onChange={(event) => setDraft({ ...draft, organisation: event.target.value })} />
@@ -124,7 +133,7 @@ export default function ClientsPage() {
             </label>
             {error ? <p className="text-wine">{error}</p> : null}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button type="submit" className="btn btn-solid">
+              <button type="submit" data-desk-target="clients-save" className="btn btn-solid">
                 {draft.id ? "Save the client" : "Add the client"}
               </button>
               {draft.id && role === "owner" ? (

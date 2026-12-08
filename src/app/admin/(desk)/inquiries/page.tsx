@@ -37,7 +37,7 @@ export default function InquiriesPage() {
       <h1 className="display mt-3 text-4xl text-green">What arrived.</h1>
       <p className="mt-3 max-w-[var(--measure)]">A brief from the site lands here. Open it when you are ready to answer.</p>
       {notice ? <p className="mt-4 text-forest">{notice}</p> : null}
-      <ul className="mt-10">
+      <ul className="mt-10" data-desk-target="briefs-list">
         {inquiries.length === 0 ? <li className="border-t border-stone py-8">No briefs yet.</li> : null}
         {inquiries.map((item) => (
           <li key={item.id} className="grid items-start gap-4 border-t border-stone py-6 lg:grid-cols-12">

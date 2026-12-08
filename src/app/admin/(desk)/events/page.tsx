@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useTourStep } from "@/components/desk-guide";
 import { ImageField } from "@/components/image-field";
 import { Modal } from "@/components/modal";
 import { KINDS, type Kind } from "@/lib/content";
@@ -30,12 +31,19 @@ function emptyDay(): StudioEvent {
 }
 
 export default function EventsPage() {
+  const tour = useTourStep();
   const { events, saveEvent, addEvent, removeEvent, role } = useDesk();
   const [draft, setDraft] = useState<StudioEvent | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const book = useMemo(() => events.slice().sort((a, b) => a.date.localeCompare(b.date)), [events]);
+
+  useEffect(() => {
+    if (!tour || tour.href !== "/admin/events") return;
+    if (tour.form) setDraft((current) => (current && current.id === "" ? current : emptyDay()));
+    else setDraft(null);
+  }, [tour]);
 
   function openNew() {
     setDraft(emptyDay());
@@ -98,7 +106,7 @@ export default function EventsPage() {
           <p className="eyebrow">Days</p>
           <h1 className="display mt-3 text-4xl text-green">The book.</h1>
         </div>
-        <button type="button" className="btn btn-solid" onClick={openNew}>
+        <button type="button" data-desk-target="days-add" className="btn btn-solid" onClick={openNew}>
           Add a day
         </button>
       </div>
@@ -195,7 +203,7 @@ export default function EventsPage() {
             </div>
           </div>
         ) : draft ? (
-          <form onSubmit={onSubmit} className="grid gap-4 md:grid-cols-2">
+          <form data-desk-target="days-form" onSubmit={onSubmit} className="grid gap-4 md:grid-cols-2">
             <ImageField
               pictures={draft.images}
               onChange={(images) =>
@@ -273,7 +281,7 @@ export default function EventsPage() {
             </label>
             {error ? <p className="text-wine md:col-span-2">{error}</p> : null}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center md:col-span-2">
-              <button type="submit" className="btn btn-solid">
+              <button type="submit" data-desk-target="days-save" className="btn btn-solid">
                 {draft.id ? "Save the day" : "Add the day"}
               </button>
               {draft.id && role === "owner" ? (

@@ -25,7 +25,7 @@ export function Modal({
     const node = panel.current?.querySelector<HTMLElement>("input, select, textarea, button");
     node?.focus();
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") closeRef.current();
+      if (event.key === "Escape" && !document.querySelector("[data-desk-guide]")) closeRef.current();
     }
     window.addEventListener("keydown", onKey);
     return () => {

@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useTourStep } from "@/components/desk-guide";
 import { Modal } from "@/components/modal";
 import { statusLabel } from "@/lib/format";
 import { useDesk, type RunItem } from "@/lib/store";
@@ -10,6 +11,7 @@ function emptyLine(eventId: string): RunItem {
 }
 
 export default function RunSheetPage() {
+  const tour = useTourStep();
   const { events, run, addRun, saveRun, removeRun, setRunState, role } = useDesk();
   const [eventId, setEventId] = useState(events[0]?.id ?? "");
   const [draft, setDraft] = useState<RunItem | null>(null);
@@ -21,6 +23,13 @@ export default function RunSheetPage() {
     () => run.filter((item) => item.eventId === active).slice().sort((a, b) => a.time.localeCompare(b.time)),
     [run, active],
   );
+
+  useEffect(() => {
+    if (!tour || tour.href !== "/admin/run-sheet") return;
+    const day = eventId || events[0]?.id || "";
+    if (tour.form) setDraft((current) => (current && current.id === "" ? current : emptyLine(day)));
+    else setDraft(null);
+  }, [tour, eventId, events]);
 
   function close() {
     setDraft(null);
@@ -57,6 +66,7 @@ export default function RunSheetPage() {
         </div>
         <button
           type="button"
+          data-desk-target="run-add"
           className="btn btn-solid"
           onClick={() => {
             setDraft(emptyLine(active));
@@ -144,7 +154,7 @@ export default function RunSheetPage() {
             </div>
           </div>
         ) : draft ? (
-          <form onSubmit={onSubmit} className="grid gap-4">
+          <form data-desk-target="run-form" onSubmit={onSubmit} className="grid gap-4">
             <label className="field">
               <span>Day</span>
               <select value={draft.eventId} onChange={(event) => setDraft({ ...draft, eventId: event.target.value })}>
@@ -180,7 +190,7 @@ export default function RunSheetPage() {
             </label>
             {error ? <p className="text-wine">{error}</p> : null}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button type="submit" className="btn btn-solid">
+              <button type="submit" data-desk-target="run-save" className="btn btn-solid">
                 {draft.id ? "Save the line" : "Add to the sheet"}
               </button>
               {draft.id && role === "owner" ? (

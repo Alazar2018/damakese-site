@@ -14,7 +14,7 @@ import {
   SquaresFour,
   Stack,
 } from "@phosphor-icons/react";
-import { DeskGuide, deskGuideSeen } from "@/components/desk-guide";
+import { DeskTour, deskGuideSeen } from "@/components/desk-guide";
 import { Logo } from "@/components/logo";
 import { useDesk } from "@/lib/store";
 
@@ -104,9 +104,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
             ) : null}
           </div>
         </div>
-        {children}
+        <DeskTour open={guide} onClose={() => setGuide(false)}>
+          {children}
+        </DeskTour>
       </div>
-      <DeskGuide open={guide} onClose={() => setGuide(false)} />
     </div>
   );
 }

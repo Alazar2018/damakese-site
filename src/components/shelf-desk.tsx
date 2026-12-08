@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { useTourStep } from "@/components/desk-guide";
 import { Modal } from "@/components/modal";
 import { removeShelf, saveShelf, useShelf, type ShelfItem, type ShelfKind } from "@/lib/shelf";
 
@@ -43,7 +44,22 @@ function empty(kind: ShelfKind): ShelfItem {
   return { id: "", kind, title: "", slug: "", line: "", body: "", lane: "", meta: "", image: "", imageAlt: "" };
 }
 
+const pageFor: Record<ShelfKind, string> = {
+  work: "/admin/works",
+  career: "/admin/careers",
+  news: "/admin/news",
+  service: "/admin/services",
+};
+
+const markFor: Record<ShelfKind, string> = {
+  work: "works",
+  career: "careers",
+  news: "news",
+  service: "services",
+};
+
 export function ShelfDesk({ kind }: { kind: ShelfKind }) {
+  const tour = useTourStep();
   const items = useShelf(kind);
   const text = copy[kind];
   const [draft, setDraft] = useState<ShelfItem | null>(null);
@@ -51,6 +67,12 @@ export function ShelfDesk({ kind }: { kind: ShelfKind }) {
   const [notice, setNotice] = useState("");
   const [list, setList] = useState<ShelfItem[] | null>(null);
   const shown = list ?? items;
+
+  useEffect(() => {
+    if (!tour || tour.href !== pageFor[kind]) return;
+    if (tour.form) setDraft((current) => (current && current.id === "" ? current : empty(kind)));
+    else setDraft(null);
+  }, [tour, kind]);
 
   function close() {
     setDraft(null);
@@ -95,7 +117,7 @@ export function ShelfDesk({ kind }: { kind: ShelfKind }) {
           <p className="eyebrow">{text.eyebrow}</p>
           <h1 className="display mt-3 text-4xl text-green">{text.title}</h1>
         </div>
-        <button type="button" className="btn btn-solid" onClick={() => { setDraft(empty(kind)); setError(""); }}>
+        <button type="button" data-desk-target={`${markFor[kind]}-add`} className="btn btn-solid" onClick={() => { setDraft(empty(kind)); setError(""); }}>
           {text.add}
         </button>
       </div>
@@ -117,7 +139,7 @@ export function ShelfDesk({ kind }: { kind: ShelfKind }) {
       </ul>
       <Modal open={draft !== null} title={draft?.id ? "Edit" : text.add} onClose={close}>
         {draft ? (
-          <form className="grid gap-4" onSubmit={onSubmit}>
+          <form className="grid gap-4" data-desk-target={`${markFor[kind]}-form`} onSubmit={onSubmit}>
             <label className="field">
               <span>Title</span>
               <input value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} required />
@@ -148,7 +170,7 @@ export function ShelfDesk({ kind }: { kind: ShelfKind }) {
             </label>
             {error ? <p className="error">{error}</p> : null}
             <div className="flex flex-wrap gap-3">
-              <button type="submit" className="btn btn-solid">Save</button>
+              <button type="submit" data-desk-target={`${markFor[kind]}-save`} className="btn btn-solid">Save</button>
               {draft.id ? (
                 <button type="button" className="btn btn-ghost" onClick={() => void onRemove(draft.id)}>
                   Remove

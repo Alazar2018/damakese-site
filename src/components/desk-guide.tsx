@@ -1,95 +1,234 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { studioPlace } from "@/lib/site";
 
-const KEY = "damakese-desk-guide";
+const KEY = "damakese-desk-guide-2";
 
-const steps = [
+export type TourStep = {
+  href: string;
+  target: string;
+  title: string;
+  body: string;
+  form?: boolean;
+};
+
+const steps: TourStep[] = [
   {
+    href: "/admin",
     target: "desk",
-    title: "The desk is open",
-    body: "You are signed in. This book holds the days, the briefs, and what the public site shows. The guide walks each section once.",
+    title: "Creating from the desk",
+    body: "This walk goes into each form: a day, a piece of work, a role, a client, a news note, a service, and a run-sheet line. Nothing is saved until you press the save button yourself.",
   },
   {
-    target: "days",
-    title: "Days",
-    body: "Add a produced day: the name, the date, the room, and whether the public site may show it.",
+    href: "/admin/events",
+    target: "days-add",
+    title: "Start a day",
+    body: "Add a day opens a blank produced date. Next opens that form.",
   },
   {
-    target: "briefs",
-    title: "Briefs",
-    body: "Inquiries land here, including a career note. Move each one from new, to review, to briefed, to closed.",
+    href: "/admin/events",
+    target: "days-form",
+    title: "What a day needs",
+    form: true,
+    body: "Name and date are required. Kind is the shelf. Venue is the room. Choose Public for the work page, or Internal to keep the day on the desk.",
   },
   {
-    target: "work",
-    title: "Work",
-    body: "Add a piece for the public shelf. Give it a title, a shelf, a line, and an image address.",
+    href: "/admin/events",
+    target: "days-save",
+    title: "Write the day",
+    form: true,
+    body: "Add the day writes it to the book. The guide does not press this.",
   },
   {
-    target: "careers",
-    title: "Careers",
-    body: "Add a seat people can write for. It appears on the careers board with the roles already listed.",
+    href: "/admin/works",
+    target: "works-add",
+    title: "Start a piece of work",
+    body: "Add a piece opens a blank card for the public shelf. Next opens that form.",
   },
   {
-    target: "clients",
-    title: "Clients",
-    body: "Keep the organisation, the person, and a note. This list stays on the desk.",
+    href: "/admin/works",
+    target: "works-form",
+    title: "What a piece needs",
+    form: true,
+    body: "Title is the name on the card. Shelf is Marketing, Branding, Events, or Concerts. The line sits under the title. Image address is a path such as /img/… or a full image link.",
   },
   {
-    target: "news",
-    title: "News",
-    body: "Add a note for the newsroom. Put the date in the date field and the lede on the short line.",
+    href: "/admin/works",
+    target: "works-save",
+    title: "Publish the piece",
+    form: true,
+    body: "Save puts it on the work page and on the homepage shelf.",
   },
   {
-    target: "services",
-    title: "Services",
-    body: "Add a way the work shows up. It joins the services menu and the practice page.",
+    href: "/admin/careers",
+    target: "careers-add",
+    title: "Start a role",
+    body: "Add a role opens a blank seat. Next opens that form.",
   },
   {
-    target: "run",
-    title: "Run sheet",
-    body: "The order of the day: a time, a task, and who owns it.",
+    href: "/admin/careers",
+    target: "careers-form",
+    title: "What a role needs",
+    form: true,
+    body: "Title is the role. Desk is the team, such as Studio or Production. Type is how they write in, such as Full time. The line is what the careers board shows.",
   },
   {
+    href: "/admin/careers",
+    target: "careers-save",
+    title: "Publish the role",
+    form: true,
+    body: "Save adds the seat beside the roles already listed. People can open it and write in.",
+  },
+  {
+    href: "/admin/clients",
+    target: "clients-add",
+    title: "Start a client",
+    body: "Add a client opens a blank record. Next opens that form.",
+  },
+  {
+    href: "/admin/clients",
+    target: "clients-form",
+    title: "What a client needs",
+    form: true,
+    body: "Organisation and the person are required. Email and the note stay on the desk. This list is not the logo row on the public clients page.",
+  },
+  {
+    href: "/admin/clients",
+    target: "clients-save",
+    title: "Keep the client",
+    form: true,
+    body: "Add the client writes the record to the desk.",
+  },
+  {
+    href: "/admin/news",
+    target: "news-add",
+    title: "Start a news note",
+    body: "Add a note opens a blank newsroom item. Next opens that form.",
+  },
+  {
+    href: "/admin/news",
+    target: "news-form",
+    title: "What a note needs",
+    form: true,
+    body: "Title is the headline. Date is the day of the note. The lede is the short line under the headline. The longer note is the rest.",
+  },
+  {
+    href: "/admin/news",
+    target: "news-save",
+    title: "Publish the note",
+    form: true,
+    body: "Save puts the note at the top of the newsroom.",
+  },
+  {
+    href: "/admin/services",
+    target: "services-add",
+    title: "Start a service",
+    body: "Add a service opens a blank way the work shows up. Next opens that form.",
+  },
+  {
+    href: "/admin/services",
+    target: "services-form",
+    title: "What a service needs",
+    form: true,
+    body: "Title is the service. The line is the sentence people remember. Index can continue from 05. Image address is optional.",
+  },
+  {
+    href: "/admin/services",
+    target: "services-save",
+    title: "Publish the service",
+    form: true,
+    body: "Save adds it to the services menu and the practice page.",
+  },
+  {
+    href: "/admin/inquiries",
+    target: "briefs-list",
+    title: "Briefs that arrive",
+    body: "You do not create these. A brief from the public site lands here, including a career application. Open one and move it from new, to review, to briefed, to closed.",
+  },
+  {
+    href: "/admin/run-sheet",
+    target: "run-add",
+    title: "Start a run-sheet line",
+    body: "Add a line opens a blank cue for a day. Next opens that form.",
+  },
+  {
+    href: "/admin/run-sheet",
+    target: "run-form",
+    title: "What a line needs",
+    form: true,
+    body: "Pick the day, then the time, the task, and who owns it. State starts open.",
+  },
+  {
+    href: "/admin/run-sheet",
+    target: "run-save",
+    title: "Write the line",
+    form: true,
+    body: "Add the line puts that cue on the day’s run sheet.",
+  },
+  {
+    href: "/admin",
     target: "",
     title: "Where the studio is",
     body: `${studioPlace.name}, ${studioPlace.area}. ${studioPlace.nameAm}. ${studioPlace.areaAm}.`,
   },
 ];
 
+const TourContext = createContext<TourStep | null>(null);
+
+export function useTourStep() {
+  return useContext(TourContext);
+}
+
 type Hole = { top: number; left: number; width: number; height: number };
 
-export function DeskGuide({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function DeskTour({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [step, setStep] = useState(0);
   const [hole, setHole] = useState<Hole | null>(null);
-  const current = steps[step];
+  const current = open ? steps[step] : null;
 
   useEffect(() => {
     if (open) setStep(0);
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!current) return;
+    if (pathname !== current.href) router.push(current.href);
+  }, [current, pathname, router]);
+
+  useEffect(() => {
+    if (!open || !current) return;
+    let frame = 0;
+    let tries = 0;
     function place() {
-      const target = current.target;
-      if (!target) {
+      if (!current.target) {
         setHole(null);
         return;
       }
-      const node = document.querySelector<HTMLElement>(`[data-desk-target="${target}"]`);
+      const node = document.querySelector<HTMLElement>(`[data-desk-target="${current.target}"]`);
+      if (!node && tries < 40) {
+        tries += 1;
+        frame = window.requestAnimationFrame(place);
+        return;
+      }
       if (!node) {
         setHole(null);
         return;
       }
-      node.scrollIntoView({ block: "nearest", inline: "nearest" });
+      node.scrollIntoView({ block: "center", inline: "nearest" });
       const box = node.getBoundingClientRect();
-      setHole({ top: box.top - 4, left: box.left - 4, width: box.width + 8, height: box.height + 8 });
+      setHole({ top: box.top - 6, left: box.left - 6, width: box.width + 12, height: box.height + 12 });
     }
     place();
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [open, current.target]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", place);
+    };
+  }, [open, current, pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -100,19 +239,17 @@ export function DeskGuide({ open, onClose }: { open: boolean; onClose: () => voi
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
-
   const last = step === steps.length - 1;
   let cardStyle: { top: number; left: number } | undefined;
-  if (hole) {
+  if (hole && open) {
     let left = hole.left + hole.width + 16;
     let top = hole.top;
     if (left > window.innerWidth - 340) {
       left = 16;
-      top = hole.top + hole.height + 16;
+      top = Math.min(hole.top + hole.height + 16, window.innerHeight - 280);
     }
     cardStyle = {
-      top: Math.max(16, Math.min(top, window.innerHeight - 280)),
+      top: Math.max(16, Math.min(top, window.innerHeight - 300)),
       left: Math.max(16, Math.min(left, window.innerWidth - 340)),
     };
   }
@@ -127,51 +264,58 @@ export function DeskGuide({ open, onClose }: { open: boolean; onClose: () => voi
   }
 
   return (
-    <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="desk-guide-title">
-      {hole ? (
-        <>
-          <div className="absolute inset-x-0 top-0 bg-green/75" style={{ height: hole.top }} />
-          <div className="absolute left-0 bg-green/75" style={{ top: hole.top, width: hole.left, height: hole.height }} />
-          <div className="absolute right-0 bg-green/75" style={{ top: hole.top, left: hole.left + hole.width, height: hole.height }} />
-          <div className="absolute inset-x-0 bottom-0 bg-green/75" style={{ top: hole.top + hole.height }} />
-          <div className="pointer-events-none absolute border-2 border-lime" style={hole} />
-        </>
-      ) : (
-        <div className="absolute inset-0 bg-green/75" />
-      )}
-      <div
-        className={`absolute w-[min(22rem,calc(100%-2rem))] bg-ivory p-6 text-green ${hole ? "" : "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"}`}
-        style={cardStyle}
-      >
-        <p className="eyebrow">
-          Guide {String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
-        </p>
-        <h2 id="desk-guide-title" className="display mt-3 text-2xl">
-          {current.title}
-        </h2>
-        <p className="mt-3 text-[1.05rem] leading-relaxed" style={{ fontFamily: "var(--font-source), var(--font-ethiopic), sans-serif" }}>{current.body}</p>
-        {last ? (
-          <a href={studioPlace.map} className="mt-4 inline-block text-sm font-semibold underline decoration-lime decoration-2 underline-offset-4">
-            Open the map
-          </a>
-        ) : null}
-        <div className="mt-6 flex items-center justify-between gap-3">
-          <button type="button" className="ui text-sm" onClick={finish}>
-            Leave
-          </button>
-          <div className="flex gap-2">
-            {step > 0 ? (
-              <button type="button" className="btn btn-ghost" onClick={() => setStep((value) => value - 1)}>
-                Back
-              </button>
+    <TourContext.Provider value={current}>
+      {children}
+      {open && current ? (
+        <div className="pointer-events-none fixed inset-0 z-[90]" data-desk-guide="open" role="dialog" aria-modal="true" aria-labelledby="desk-guide-title">
+          {hole ? (
+            <>
+              <div className="pointer-events-auto absolute inset-x-0 top-0 bg-green/75" style={{ height: Math.max(hole.top, 0) }} />
+              <div className="pointer-events-auto absolute left-0 bg-green/75" style={{ top: hole.top, width: Math.max(hole.left, 0), height: hole.height }} />
+              <div className="pointer-events-auto absolute bg-green/75" style={{ top: hole.top, left: hole.left + hole.width, right: 0, height: hole.height }} />
+              <div className="pointer-events-auto absolute inset-x-0 bg-green/75" style={{ top: hole.top + hole.height, bottom: 0 }} />
+              <div className="pointer-events-none absolute border-2 border-lime" style={hole} />
+            </>
+          ) : (
+            <div className="pointer-events-auto absolute inset-0 bg-green/75" />
+          )}
+          <div
+            className={`pointer-events-auto absolute z-10 w-[min(22rem,calc(100%-2rem))] bg-ivory p-6 text-green ${hole ? "" : "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"}`}
+            style={cardStyle}
+          >
+            <p className="eyebrow">
+              Guide {String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
+            </p>
+            <h2 id="desk-guide-title" className="display mt-3 text-2xl">
+              {current.title}
+            </h2>
+            <p className="mt-3 text-[1.05rem] leading-relaxed" style={{ fontFamily: "var(--font-source), var(--font-ethiopic), sans-serif" }}>
+              {current.body}
+            </p>
+            {last ? (
+              <a href={studioPlace.map} className="mt-4 inline-block text-sm font-semibold underline decoration-lime decoration-2 underline-offset-4">
+                Open the map
+              </a>
             ) : null}
-            <button type="button" className="btn btn-solid" onClick={() => (last ? finish() : setStep((value) => value + 1))}>
-              {last ? "Done" : "Next"}
-            </button>
+            <div className="mt-6 flex items-center justify-between gap-3">
+              <button type="button" className="ui text-sm" onClick={finish}>
+                Leave
+              </button>
+              <div className="flex gap-2">
+                {step > 0 ? (
+                  <button type="button" className="btn btn-ghost" onClick={() => setStep((value) => value - 1)}>
+                    Back
+                  </button>
+                ) : null}
+                <button type="button" className="btn btn-solid" onClick={() => (last ? finish() : setStep((value) => value + 1))}>
+                  {last ? "Done" : "Next"}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      ) : null}
+    </TourContext.Provider>
   );
 }
 
