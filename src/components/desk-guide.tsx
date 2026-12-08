@@ -201,14 +201,15 @@ export function DeskTour({ open, onClose, children }: { open: boolean; onClose: 
 
   useEffect(() => {
     if (!open || !current) return;
+    const shown = current;
     let frame = 0;
     let tries = 0;
     function place() {
-      if (!current.target) {
+      if (!shown.target) {
         setHole(null);
         return;
       }
-      const node = document.querySelector<HTMLElement>(`[data-desk-target="${current.target}"]`);
+      const node = document.querySelector<HTMLElement>(`[data-desk-target="${shown.target}"]`);
       if (!node && tries < 40) {
         tries += 1;
         frame = window.requestAnimationFrame(place);
