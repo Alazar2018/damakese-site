@@ -31,7 +31,7 @@ export function WorkArchive() {
   const pieces = useMemo(() => {
     const lanes = ["Marketing", "Branding", "Events", "Concerts"] as const;
     const named = events.filter((event) => event.visibility === "public").map(fromEvent);
-    const desk = added.map((item) => ({
+    const desk: WorkPiece[] = added.map((item) => ({
       id: item.id,
       lane: (lanes.includes(item.lane as (typeof lanes)[number]) ? item.lane : "Events") as Exclude<WorkLane, "All">,
       badge: item.meta || item.lane || "Work",

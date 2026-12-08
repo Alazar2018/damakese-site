@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Montserrat, Source_Serif_4 } from "next/font/google";
+import { Montserrat, Noto_Sans_Ethiopic, Source_Serif_4 } from "next/font/google";
 import { DeskProvider } from "@/lib/store";
-import { siteUrl, socials, studioEmail } from "@/lib/site";
+import { siteUrl, socials, studioEmail, studioPlace } from "@/lib/site";
 import "./globals.css";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["400", "500", "600", "800"],
   variable: "--font-montserrat",
+  display: "swap",
+});
+
+const ethiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  weight: ["400", "500"],
+  variable: "--font-ethiopic",
   display: "swap",
 });
 
@@ -48,7 +55,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${montserrat.variable} ${sourceSerif.variable} h-full`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${montserrat.variable} ${sourceSerif.variable} ${ethiopic.variable} h-full`}>
       <body className="min-h-full">
         <a
           href="#content"
@@ -74,9 +81,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ],
               address: {
                 "@type": "PostalAddress",
+                streetAddress: `${studioPlace.name}, ${studioPlace.area}`,
                 addressLocality: "Addis Ababa",
                 addressCountry: "ET",
               },
+              hasMap: studioPlace.map,
               knowsAbout: [
                 "Marketing and brand activations",
                 "Branding and visual identity",
